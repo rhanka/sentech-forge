@@ -3,6 +3,8 @@ id: airbus
 icon: Factory
 order: 2
 category: Strategy
+group: strategy-architecture
+offer: architecture
 published: true
 ---
 

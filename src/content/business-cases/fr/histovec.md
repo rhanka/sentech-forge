@@ -5,6 +5,8 @@ subtitle: Service public • Open data • 4M+ consultations
 icon: Car
 order: 11
 category: Innovation
+group: fast-products
+offer: mvp
 published: true
 url: [https://histovec.interieur.gouv.fr, https://github.com/histovec]
 ---

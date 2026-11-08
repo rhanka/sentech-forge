@@ -5,6 +5,8 @@ subtitle: IA générative • OCR • Dataiku & GPT-4.1
 icon: FileCheck
 order: 16
 category: Innovation
+group: applied-ai
+offer: poc
 published: true
 url: [https://nc.sent-tech.ca/, https://github.com/rhanka/nc-fullstack, https://github.com/rhanka/nc-dataiku]
 ---

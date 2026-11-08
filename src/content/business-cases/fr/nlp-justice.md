@@ -5,6 +5,8 @@ subtitle: NLP pour l'analyse de décisions
 icon: FileText
 order: 5
 category: [Architecture, Innovation, Opérations]
+group: applied-ai
+offer: mvp
 published: true
 url: [https://www.courdecassation.fr/acces-rapide-judilibre, https://github.com/Cour-de-cassation]
 ---

@@ -3,6 +3,8 @@ id: riotinto
 icon: TrendingUp
 order: 5
 category: Strategy
+group: strategy-architecture
+offer: architecture
 published: true
 ---
 

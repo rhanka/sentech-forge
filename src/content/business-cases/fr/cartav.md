@@ -5,6 +5,8 @@ subtitle: Analytique • Visualisation • Open data
 icon: MapPin
 order: 12
 category: Innovation
+group: fast-products
+offer: mvp
 published: true
 url: [https://cartav.github.io/cartav/, https://github.com/CartAV/cartav]
 ---

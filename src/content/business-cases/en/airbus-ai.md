@@ -5,6 +5,8 @@ subtitle: AI Architecture • North America
 icon: Factory
 order: 3
 category: Architecture
+group: strategy-architecture
+offer: architecture
 published: true
 ---
 

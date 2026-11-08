@@ -5,6 +5,8 @@ subtitle: Agile transformation • Metrics
 icon: Users
 order: 12
 category: Architecture
+group: strategy-architecture
+offer: architecture
 published: true
 ---
 

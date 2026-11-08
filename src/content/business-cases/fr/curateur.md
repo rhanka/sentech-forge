@@ -3,6 +3,8 @@ id: curateur
 icon: AlertTriangle
 order: 8
 category: Innovation
+group: applied-ai
+offer: poc
 published: true
 ---
 

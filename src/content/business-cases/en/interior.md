@@ -3,6 +3,8 @@ id: interior
 icon: Shield
 order: 4
 category: [Strategy, Architecture]
+group: strategy-architecture
+offer: architecture
 published: true
 ---
 

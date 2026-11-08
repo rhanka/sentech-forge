@@ -5,6 +5,8 @@ subtitle: Multi-direction • Self BI • Analytique avancé • IA
 icon: Shield
 order: 2
 category: [Architecture, Innovation]
+group: data-platforms
+offer: architecture
 published: true
 ---
 

@@ -3,6 +3,8 @@ id: expri
 icon: Zap
 order: 9
 category: Strategy
+group: strategy-architecture
+offer: architecture
 published: true
 ---
 

@@ -5,6 +5,8 @@ subtitle: Intelligent virtual assistant
 icon: MessageSquare
 order: 9
 category: Innovation
+group: applied-ai
+offer: poc
 published: true
 ---
 

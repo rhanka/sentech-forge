@@ -5,6 +5,8 @@ subtitle: Lab d'innovation • 80+ cas d'usage • Fabrique numérique
 icon: Lightbulb
 order: 15
 category: [Innovation, Strategy]
+group: data-platforms
+offer: architecture
 published: true
 url: [https://rhanka.github.io/bigdataparis-2018/#/, https://paas-datascience.github.io/datalab.mi/, https://github.com/PaaS-datascience]
 ---
