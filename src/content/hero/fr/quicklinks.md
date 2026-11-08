@@ -1,67 +1,63 @@
 ---
-id: services
-icon: Lightbulb
+id: poc
+icon: FlaskConical
 order: 1
-targetId: services
+targetId: offer-poc
 ---
 
-# Services
+# Discovery / PoC
 
-- Stratégie IT, Data & IA
-- Gouvernance & Architecture
-- Développements Innovants
-- Optimisation des Opérations
+- 1 mois, 3 000 $
+- Outillage IA inclus
+- Proposition en 1 à 2 semaines
 
 ---
-id: sectors
-icon: Factory
+id: mvp
+icon: Rocket
 order: 2
-targetId: sectors
+targetId: offer-mvp
 ---
 
-# Secteurs d'Expertise
+# Développement / MVP
 
-- Manufacturier
-- Secteur Public
-- Services Financiers
-- Startups
+- 10 à 20 k$
+- Un premier cas en production
 
 ---
-id: values
-icon: Heart
+id: architecture
+icon: Compass
 order: 3
-targetId: values
+targetId: offer-architecture
 ---
 
-# Valeurs
+# Architecture
 
-- Expertise tout en un
-- Innovation & Disruption
-- Orienté ROI et valeur d'affaires
-- Flexibilité
+- Entreprise, données et IA
+- Temps partiel ou plein temps
 
 ---
-id: engagement
-icon: Handshake
+id: cases
+icon: Briefcase
 order: 4
-targetId: engagement
+targetId: cases
 ---
 
-# Modèles d'Engagement
+# Cas
 
-- Mandat Full Time
-- Part Time
-- Forfaits Fixes
+- Stratégie et architecture
+- IA appliquée
+- Produits livrés rapidement
 
 ---
-id: blog
-icon: Newspaper
+id: solutions
+icon: Sparkles
 order: 5
-targetId: blog
+targetId: solutions
 ---
 
-# Blog
+# Solutions
 
-- Articles de fond
-- Retours d'expérience
-- Stratégie IT, Data & IA
+- h2a
+- Engram
+- Sentropic
+- Design system
