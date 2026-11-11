@@ -1,3 +1,6 @@
+// Verifies that the site takes the Sent Tech Forge theme straight from the
+// published design-system package: no vendored copy, one @import in
+// src/index.css, and `data-st-theme="forge"` on the document root.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,63 +29,59 @@ async function fileExists(filePath) {
 }
 
 const root = process.cwd();
-const themePath = path.join(root, 'src', 'lib', 'styles', 'sent-tech-forge-theme.css');
-const upstreamThemePath = fileURLToPath(import.meta.resolve('@sentropic/design-system-themes/css/forge.css'));
-const upstreamThemeDisplay = '@sentropic/design-system-themes/css/forge.css';
+const themeSpecifier = '@sentropic/design-system-themes/css/forge.css';
+const legacyVendoredThemePath = path.join(root, 'src', 'lib', 'styles', 'sent-tech-forge-theme.css');
 const globalCssPath = path.join(root, 'src', 'index.css');
 const indexHtmlPath = path.join(root, 'index.html');
 
-const [themeCss, upstreamThemeCss, globalCss, indexHtml] = await Promise.all([
-  readText(themePath),
-  readText(upstreamThemePath),
+let upstreamThemePath = null;
+try {
+  upstreamThemePath = fileURLToPath(import.meta.resolve(themeSpecifier));
+} catch {
+  upstreamThemePath = null;
+}
+
+const [upstreamThemeCss, globalCss, indexHtml] = await Promise.all([
+  upstreamThemePath ? readText(upstreamThemePath) : null,
   readText(globalCssPath),
   readText(indexHtmlPath),
 ]);
 
 addCheck(
-  'local Sent Tech Forge theme CSS exists',
-  await fileExists(themePath),
-  'src/lib/styles/sent-tech-forge-theme.css'
+  'published design-system theme readable',
+  Boolean(upstreamThemeCss),
+  upstreamThemePath ? `${themeSpecifier} (resolved to ${upstreamThemePath})` : `${themeSpecifier} — install @sentropic/design-system-themes`,
 );
 
-if (themeCss && upstreamThemeCss) {
-  addCheck(
-    'local theme CSS matches published design-system theme',
-    themeCss === upstreamThemeCss,
-    upstreamThemeDisplay
-  );
-} else if (!upstreamThemeCss) {
-  addCheck(
-    'published design-system theme readable',
-    false,
-    `${upstreamThemeDisplay} (resolved to ${upstreamThemePath}) — install @sentropic/design-system-themes`
-  );
-}
+addCheck(
+  'published theme scopes the forge selector',
+  Boolean(upstreamThemeCss?.includes('[data-st-theme="forge"]')),
+  themeSpecifier,
+);
 
 addCheck(
-  'global CSS imports Sent Tech theme once',
-  (globalCss?.match(/@import\s+["']\.\/lib\/styles\/sent-tech-forge-theme\.css["'];/g) || []).length === 1,
-  'src/index.css'
+  'global CSS imports the forge theme from the package once',
+  (globalCss?.match(/@import\s+(?:url\()?["']@sentropic\/design-system-themes\/css\/forge\.css["']\)?\s*;/g) || []).length === 1,
+  'src/index.css',
+);
+
+addCheck(
+  'no vendored theme copy',
+  !(await fileExists(legacyVendoredThemePath)),
+  'src/lib/styles/sent-tech-forge-theme.css must not exist',
+);
+
+addCheck(
+  'no shadcn/Tailwind token bridge in global CSS',
+  !/--background\s*:|@apply|@tailwind|@config|@import\s+["']tailwindcss/.test(globalCss ?? ''),
+  'src/index.css',
 );
 
 addCheck(
   'document root scopes the Forge theme',
-  Boolean(indexHtml?.includes('<html lang="fr" data-st-theme="forge">')),
-  'index.html'
+  /<html\b[^>]*\bdata-st-theme="forge"/.test(indexHtml ?? ''),
+  'index.html',
 );
-
-const bridgeTokens = [
-  '--background: from var(--st-semantic-surface-default) h s l;',
-  '--foreground: from var(--st-semantic-text-primary) h s l;',
-  '--primary: from var(--st-semantic-action-primary) h s l;',
-  '--accent: from var(--st-component-button-primaryBackground) h s l;',
-  '--border: from var(--st-semantic-border-subtle) h s l;',
-  '--ring: from var(--st-semantic-border-interactive) h s l;',
-];
-
-for (const token of bridgeTokens) {
-  addCheck(`bridge maps ${token.split(':')[0]}`, Boolean(globalCss?.includes(token)), 'src/index.css');
-}
 
 let failed = 0;
 

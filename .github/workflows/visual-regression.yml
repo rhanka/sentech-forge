@@ -25,6 +25,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Verify design-system-only UI
+        run: npm run ds:verify
+
       - name: Install visual regression fonts
         run: |
           sudo apt-get update
