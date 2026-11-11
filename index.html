@@ -123,6 +123,16 @@
       ]
     }
     </script>
+    <!--
+      Document base. The design system ships theme tokens but no base stylesheet
+      yet (body margin, font family, page colours, border-box sizing), so the
+      page applies these four DS-token-only declarations here. Remove once the
+      DS publishes its base stylesheet; see scripts/verify-ds-only.mjs.
+    -->
+    <style data-ds-base>
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; font-family: var(--st-font-sans); color: var(--st-semantic-text-primary); background: var(--st-semantic-surface-default); }
+    </style>
     <script>
       (function redirectToCanonicalHost() {
         if (window.location.hostname !== 'sent-tech.ca') return;

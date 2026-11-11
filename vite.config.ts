@@ -1,16 +1,15 @@
 import { defineConfig } from "vite";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
-import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(() => ({
   base: "/",
   server: {
     host: "::",
     port: 8080,
   },
-  plugins: [tailwindcss(), svelte()],
+  plugins: [svelte()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

@@ -1,244 +1,78 @@
 {
   "common": {
-    "loading": "Chargement...",
-    "backToServices": "Retour aux Services"
+    "loading": "Chargement..."
+  },
+  "header": {
+    "navigation": "Navigation principale",
+    "language": "Langue",
+    "menu": "Menu"
   },
   "nav": {
-    "services": "Services",
-    "sectors": "Secteurs",
-    "values": "Valeurs",
+    "offers": "Offres",
+    "cases": "Cas",
+    "solutions": "Solutions",
+    "about": "À propos",
     "blog": "Blog",
-    "about": "À Propos",
     "contact": "Contact"
   },
   "hero": {
-    "title": "Stratégie Digital et Innovation",
-    "subtitle": "23 ans d'expertise en Intelligence Artificielle et Développement, de la vision stratégique à l'exécution"
+    "scrollCue": "Aller aux offres"
   },
-  "quicknav": {
-    "servicesSubtitle": "Découvrir l'offre complète",
-    "sectorsSubtitle": "Industries et domaines d'expertise",
-    "valuesSubtitle": "Les principes directeurs",
-    "engagementSubtitle": "Formules d'intervention flexibles",
-    "blogSubtitle": "Articles et retours d'expérience"
+  "offers": {
+    "title": "Offres",
+    "subtitle": "Trois façons de démarrer : valider une opportunité, livrer un premier cas en production, ou structurer vos décisions d'architecture.",
+    "price": "Prix :",
+    "duration": "Durée :",
+    "details": "Détails",
+    "cta": "Discuter de cette offre",
+    "labels": {
+      "poc": "Discovery / PoC",
+      "mvp": "Développement / MVP",
+      "architecture": "Architecture"
+    }
+  },
+  "cases": {
+    "title": "Cas",
+    "subtitle": "Des mandats réalisés, de la stratégie d'entreprise aux produits livrés en quelques semaines.",
+    "groups": {
+      "strategy-architecture": "Stratégie et architecture d'entreprise",
+      "data-platforms": "Architecture de données et plateformes",
+      "applied-ai": "IA appliquée",
+      "fast-products": "Produits livrés rapidement",
+      "augmented-engineering": "Ingénierie logicielle augmentée"
+    }
+  },
+  "solutions": {
+    "title": "Solutions",
+    "subtitle": "Des outils open source pour coordonner humains et agents, capitaliser la connaissance et livrer des interfaces cohérentes.",
+    "overviewAlt": "Vue d'ensemble de la gouvernance : h2a, Engram, Sentropic et le design system, avec les accès CLI, Cowork, Cloud et fournisseurs d'IA.",
+    "overviewCaption": "Vue d'ensemble de la gouvernance (schéma en anglais).",
+    "details": "Détails",
+    "links": "Liens :",
+    "relatedCases": "Cas liés :"
   },
   "blog": {
     "title": "Blog",
     "subtitle": "Analyses, retours d'expérience et points de vue sur la stratégie IT, la data et l'IA.",
     "empty": "Les premiers articles seront publiés très bientôt.",
     "soon": "Bientôt",
-    "draft": "Draft",
+    "draft": "Brouillon",
     "readArticle": "Lire l'article",
     "backToBlog": "Retour au blog",
     "notFoundTitle": "Article introuvable",
     "notFoundBody": "Cet article n'existe pas ou n'est pas disponible dans cette langue."
   },
-  "strategy": {
-    "title": "Stratégie IT, Data & IA",
-    "subtitle": "Définition et exécution de votre vision digitale, de la feuille de route stratégique à l'implémentation terrain",
-    "mandateFormat": {
-      "title": "Format de mandat flexible",
-      "description": "Chaque intervention s'adapte à vos besoins : mandats full-time pour les transformations majeures et direction de programmes, part-time pour l'accompagnement stratégique continu, ou forfaits fixes pour études spécifiques, RFI/RFP et diagnostics. La formule s'ajuste à l'ampleur du projet et à votre organisation.",
-      "cta": "Discuter de votre projet"
-    }
-  },
-  "governance": {
-    "title": "Gouvernance & Architecture",
-    "subtitle": "Architecture d'entreprise, gouvernance des données et frameworks de gestion pour structurer votre transformation",
-    "mandateFormat": {
-      "title": "Format de mandat flexible",
-      "description": "Chaque intervention s'adapte à vos besoins : mandats full-time pour l'implémentation de frameworks complexes et gouvernance d'entreprise, part-time pour conseil architectural continu, ou forfaits fixes pour audits, évaluations d'architecture et définition de standards. La formule s'ajuste à la complexité et à vos contraintes.",
-      "cta": "Discuter de votre projet"
-    }
-  },
-  "development": {
-    "title": "Développements Innovants",
-    "subtitle": "Applications full-stack, IA et prototypes pour concrétiser votre vision et valider vos innovations",
-    "mandateFormat": {
-      "title": "Format de mandat flexible",
-      "description": "Chaque intervention s'adapte à vos besoins : mandats full-time pour développements complexes et encadrement technique, part-time pour expertise ponctuelle et code reviews, ou forfaits fixes pour POCs, prototypes et applications spécifiques. La formule s'ajuste à la taille du projet et aux délais.",
-      "cta": "Discuter de votre projet"
-    }
-  },
-  "optimization": {
-    "title": "Optimisation des Opérations",
-    "subtitle": "Amélioration des processus et automatisation pour maximiser l'efficacité opérationnelle",
-    "mandateFormat": {
-      "title": "Format de mandat flexible",
-      "description": "Chaque intervention s'adapte à vos besoins : mandats full-time pour transformations opérationnelles majeures, part-time pour amélioration continue et coaching, ou forfaits fixes pour audits, diagnostics de performance et plans d'optimisation. La formule s'ajuste aux objectifs et à l'urgence.",
-      "cta": "Discuter de votre projet"
-    }
-  },
-  "services": {
-    "justice": {
-      "title": "Feuille de route Data & IA - Ministère de la Justice",
-      "subtitle": "Budget 19M€ • 4 lignes d'affaires",
-      "description": "Définition et exécution de la feuille de route stratégique en données et IA. Mise en place de la gouvernance ministérielle avec comités stratégiques et cadre de gouvernance."
-    },
-    "airbus": {
-      "title": "Stratégie Scale-Up A220 - Airbus",
-      "subtitle": "Portefeuille 15M$ • Top 50 projets",
-      "description": "Analyse et priorisation des 50 projets TI prioritaires (Ingénierie, Opérations, Programme, Service client). Développement du framework d'architecture IA pour l'Amérique du Nord."
-    },
-    "separation": {
-      "title": "Stratégie TI de séparation Bombardier/Airbus",
-      "subtitle": "Accord niveau CEOs • 15 FTE",
-      "description": "Architecture stratégique de séparation des systèmes d'information suite à l'acquisition. Accord au niveau des CEOs et encadrement de l'exécution avec une équipe de 15 personnes."
-    },
-    "interior": {
-      "title": "Stratégie Data & IA - Ministère de l'Intérieur",
-      "subtitle": "Gouvernance multi-entités • Lab Data & IA",
-      "description": "Mise en place de la gouvernance ministérielle en données et IA couvrant Police aux frontières, Sécurité routière, Immigration, Élections. Création du Lab Data & IA avec encadrement de 10 projets innovants. Métamodèle et catalogue des données."
-    },
-    "riotinto": {
-      "title": "Feuille de route Digital Twin - Rio Tinto",
-      "subtitle": "Industrie minière • Jumeau numérique",
-      "description": "Définition de la stratégie et architecture pour le jumeau numérique industriel. Roadmap IA pour l'optimisation des opérations minières et données industrielles."
-    },
-    "maritime": {
-      "title": "Hub Data Maritime - SODES",
-      "subtitle": "Architecture centralisée",
-      "description": "Conception de l'architecture du hub de données maritimes centralisé. Stratégie d'intégration multi-sources et mise en place de la gouvernance sectorielle."
-    },
-    "nethris": {
-      "title": "Stratégie IA - Nethris/Desjardins",
-      "subtitle": "Solution de paie • Agents IA",
-      "description": "Feuille de route IA pour logiciel RH de gestion de paie. Architecture d'agents IA conversationnels et RAG pour automatisation des processus métier."
-    },
-    "curateur": {
-      "title": "Stratégie IA Fraude - Curateur Public",
-      "subtitle": "Détection de fraude • MVP",
-      "description": "Feuille de route stratégique IA pour cas d'usage de détection de fraude. Architecture MVP et coaching IA pour l'équipe interne."
-    },
-    "expri": {
-      "title": "Démarche Expri - Transformation Agile SAFe",
-      "subtitle": "SAFe • DevOps • OpenShift",
-      "description": "Déploiement de SAFe sur plusieurs directions métier (Justice pénale, civile, pénitentiaire). Mise en place des métriques de bénéfices métier et vélocité. Adaptation des stratégies de test et déploiement DevOps avec migration cloud interne Alpha (OpenShift)."
-    }
-  },
-  "services": {
-    "title": "Services",
-    "subtitle": "Une gamme complète de services pour accélérer votre transformation digitale",
-    "strategy": {
-      "title": "Stratégie IT, Data & IA",
-      "description": "Définition de votre stratégie digitale, évaluation make or buy, support RFI/RFP, roadmap technologique et innovation"
-    },
-    "governance": {
-      "title": "Gouvernance & Architecture",
-      "description": "Architecture d'entreprise, architecture solution, architecture infrastructure, gouvernance des données et frameworks de gestion"
-    },
-    "development": {
-      "title": "Développements Innovants",
-      "description": "Applications full-stack, IA générative, Machine Learning, IoT, prototypes et POC pour valider vos innovations"
-    },
-    "optimization": {
-      "title": "Optimisation des Opérations",
-      "description": "Amélioration des processus, automatisation, gestion de crise, résolution de problèmes complexes et accompagnement au changement"
-    }
-  },
-  "sectors": {
-    "title": "Secteurs d'Expertise",
-    "subtitle": "Une expérience éprouvée dans des secteurs variés et exigeants",
-    "manufacturing": {
-      "title": "Manufacturier",
-      "description": "Industrie 4.0, IoT industriel, optimisation de la production, supply chain intelligente"
-    },
-    "public": {
-      "title": "Secteur Public",
-      "description": "Transformation digitale des services publics, sécurité, modernisation des SI, projets d'envergure"
-    },
-    "finance": {
-      "title": "Services Financiers",
-      "description": "Fintech, conformité réglementaire, data analytics, automatisation des processus financiers"
-    },
-    "startups": {
-      "title": "Startups",
-      "description": "Architecture scalable, MVP, validation technique, accompagnement de la croissance rapide"
-    }
-  },
-  "values": {
-    "title": "Valeurs",
-    "subtitle": "Ce qui guide la démarche et fait la différence dans les interventions",
-    "fullstack": {
-      "title": "Expertise tout en un",
-      "description": "De la vision stratégique jusqu'aux opérations, une approche complète et pragmatique"
-    },
-    "innovation": {
-      "title": "Innovation & Disruption",
-      "description": "Accompagner l'innovation et la disruption en grande entreprise avec pragmatisme"
-    },
-    "openness": {
-      "title": "Réversibilité & Ouverture",
-      "description": "No lock-in, Open Source, architectures ouvertes pour votre indépendance technologique"
-    },
-    "roi": {
-      "title": "Orienté ROI et valeur d'affaires",
-      "description": "Focus sur le retour sur investissement et la valeur d'affaires concrète de chaque prestation"
-    },
-    "flexibility": {
-      "title": "Flexibilité",
-      "description": "Positionnement complémentaire aux équipes en place, adaptation à vos besoins"
-    },
-    "pragmatic": {
-      "title": "Curieux & Pragmatique",
-      "description": "État de l'art et innovation adaptés aux contraintes et coûts du terrain"
-    }
-  },
-  "engagement": {
-    "title": "Modèles d'Engagement",
-    "subtitle": "Des formules flexibles adaptées à vos besoins et votre organisation",
-    "fulltime": {
-      "title": "Mandat Full Time",
-      "description": "Engagement complet sur votre projet, immersion totale dans vos équipes",
-      "ideal": "Idéal pour",
-      "use1": "Transformation majeure",
-      "use2": "Direction de programme",
-      "use3": "Leadership stratégique"
-    },
-    "parttime": {
-      "title": "Part Time",
-      "description": "Intervention régulière et planifiée, présence ponctuelle selon vos besoins",
-      "ideal": "Idéal pour",
-      "use1": "Accompagnement continu",
-      "use2": "Conseil stratégique récurrent",
-      "use3": "Support expertise spécifique"
-    },
-    "fixed": {
-      "title": "Forfaits Fixes",
-      "description": "Projets à périmètre défini avec budget et délais fixés à l'avance",
-      "ideal": "Idéal pour",
-      "use1": "Études spécifiques",
-      "use2": "POC / Prototypes",
-      "use3": "Audits et diagnostics"
-    }
-  },
   "about": {
-    "title": "À Propos",
     "name": "Fabien ANTOINE - Expert Indépendant",
-    "bio1": "Formé en tant qu'ingénieur à la recherche en intelligence artificielle, j'ai acquis ces 23 années une solide expertise en stratégie et gestion des Technologies de l'information, ainsi qu'en innovation et stratégie des données et intelligence artificielle.",
-    "bio2": "J'aime résoudre des problèmes d'affaire et construire une valeur d'affaire, en adaptant une vision basée sur l'état de l'art et l'innovation au cas pratique du terrain, prenant en compte les contraintes et les coûts.",
-    "bio3": "Depuis 2025, j'offre des services conseils en stratégie, architecture et développement innovants en IT, données et IA pour des clients sur Montréal et Paris.",
-    "experience": "23 ans",
-    "experienceLabel": "d'expérience",
-    "role": "Ex-VP CGI",
-    "roleLabel": "Stratégie IA",
-    "education": "Polytechnique",
-    "educationLabel": "ENSTA, Master IA",
-    "background": "Parcours notable :",
-    "backgroundText": "Ex-Colonel, CDO adjoint ministères Justice et Intérieur (FR), Lead IA, Direction de programmes complexes (budgets 20-100M€/an, équipes 50-100 personnes)",
-    "cta": "Discutons de votre projet"
+    "contactCta": "Contactez-moi"
   },
-  "contact": {
-    "title": "Contact",
-    "subtitle": "Discutons de votre projet et de la manière dont je peux vous accompagner",
-    "name": "Nom",
-    "email": "Email",
-    "message": "Message",
-    "send": "Envoyer",
-    "location": "Montréal • Paris",
-    "availability": "Disponible pour de nouveaux projets"
+  "notFound": {
+    "title": "Page introuvable",
+    "message": "La page que vous recherchez n'existe pas. Retournez à l'accueil ou changez de langue.",
+    "home": "Retour à l'accueil"
   },
   "footer": {
+    "label": "Pied de page",
     "tagline": "Expert Indépendant en Stratégie IT, Data & IA",
     "rights": "© 2025 SENT-tech. Tous droits réservés.",
     "location": "Montréal • Paris"
