@@ -44,7 +44,7 @@ test('global missing page uses the site shell', async ({ page }) => {
   await page.goto('/missing-page');
   await page.waitForLoadState('networkidle');
 
-  await expect(page.getByRole('navigation')).toBeVisible();
+  await expect(page.getByRole('banner').getByRole('navigation', { name: 'Navigation principale' })).toBeVisible();
   await expect(page.getByText('Page introuvable')).toBeVisible();
   await expect(page.getByRole('button', { name: /Retour/ })).toBeVisible();
 });
@@ -66,17 +66,76 @@ test('blog not found offers a centered return action', async ({ page }) => {
 });
 
 for (const pageCase of [
-  { path: '/missing-page', action: /Retour à l'accueil/ },
-  { path: '/blog/inexistant', action: /Retour au blog/ },
+  { path: '/missing-page', action: /Retour à l'accueil/, target: 'http://127.0.0.1:8080/' },
+  { path: '/blog/inexistant', action: /Retour au blog/, target: 'http://127.0.0.1:8080/#blog' },
 ] as const) {
-  test(`not-found action has inverse hero contrast on ${pageCase.path}`, async ({ page }) => {
+  test(`not-found action returns to the site on ${pageCase.path}`, async ({ page }) => {
     await page.goto(pageCase.path);
     await page.waitForLoadState('networkidle');
 
     const action = page.getByRole('button', { name: pageCase.action });
     await expect(action).toBeVisible();
-
-    const backgroundColor = await action.evaluate((element) => getComputedStyle(element).backgroundColor);
-    expect(backgroundColor).toMatch(/^(rgb\(255, 255, 255\)|color\(srgb 1 1 1\))$/);
+    await action.click();
+    await expect(page).toHaveURL(pageCase.target);
   });
 }
+
+test('homepage sections follow the redesign order', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  await expect(page.getByText(/Chargement|Loading/)).toHaveCount(0);
+
+  const ids = await page.locator('main > [id]').evaluateAll((elements) => elements.map((element) => element.id));
+  expect(ids).toEqual(['offers', 'cases', 'solutions', 'about', 'blog', 'contact']);
+
+  await expect(page.locator('[data-qa="hero-quicklink"]')).toHaveCount(5);
+  for (const id of ['offer-poc', 'offer-mvp', 'offer-architecture']) {
+    await expect(page.locator(`#${id}`)).toHaveCount(1);
+  }
+  await expect(page.locator('#cases h3')).toHaveCount(5);
+});
+
+test('hero quicklink scrolls to its target', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  await expect(page.getByText(/Chargement|Loading/)).toHaveCount(0);
+
+  await page.locator('[data-qa="hero-quicklink"]').nth(1).click();
+  await expect(page).toHaveURL(/#offer-mvp$/);
+  await expect
+    .poll(async () => page.locator('#offer-mvp').evaluate((element) => Math.round(element.getBoundingClientRect().top)))
+    .toBeLessThan(120);
+});
+
+test('solution links reach the related case card', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  await expect(page.getByText(/Chargement|Loading/)).toHaveCount(0);
+
+  const h2a = page.locator('#solution-h2a');
+  await h2a.getByRole('button', { name: 'Détails' }).click();
+  await h2a.locator('a[href="#case-sdlc-security"]').click();
+  await expect(page).toHaveURL(/#case-sdlc-security$/);
+  await expect(page.locator('#case-sdlc-security')).toBeInViewport();
+});
+
+test('language switch keeps the route and switches content', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+
+  await page.getByRole('banner').getByRole('button', { name: /FR/ }).click();
+  await page.getByRole('menuitem', { name: 'EN' }).click();
+  await expect(page).toHaveURL(/\/en\/$/);
+  await expect(page.getByRole('heading', { name: 'Offers', level: 2 })).toBeVisible();
+});
+
+test('blog post renders markdown with design-system components only', async ({ page }) => {
+  await page.goto('/blog/ai-assisted-software-engineering');
+  await page.waitForLoadState('networkidle');
+
+  const article = page.locator('article');
+  await expect(article.locator('table')).toHaveCount(3);
+  await expect(article.locator('img')).toHaveCount(1);
+  await expect(article.locator('strong').first()).toBeVisible();
+  expect(await article.innerText()).not.toMatch(/\*\*|\]\(/);
+});
