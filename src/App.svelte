@@ -124,7 +124,7 @@
 
     siteConfig = {
       schemaVersion: 1,
-      brand: { name: 'SENT-tech', logoSrc: '/SENT-logo.png', href: homePath, label: 'SENT-tech' },
+      brand: { name: '', logoSrc: '/SENT-logo.png', href: homePath, label: 'SENT-tech' },
       nav: sectionLinks.map(([id, key]) => ({ label: t(key), href: `${homePath}#${id}` })),
       navLabel: t('header.navigation'),
       theming: { themes: [], theme: 'forge' },
