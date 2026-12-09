@@ -2,13 +2,14 @@
   import {
     Card,
     Collapsible,
-    DataImage,
+    DiagramSceneFigure,
     Inline,
     Link,
     LoadingState,
     Section,
     Stack,
     Typography,
+    dossierDiagramPreset,
   } from '@sentropic/design-system-svelte';
   import IconChip from '@/components/IconChip.svelte';
   import MarkdownBlocks from '@/components/markdown/MarkdownBlocks.svelte';
@@ -21,11 +22,17 @@
     type Locale,
     type Solution,
   } from '@/lib/content';
+  import {
+    diagramLabels,
+    getDiagramScene,
+    shippedSceneBindings,
+    shippedSceneRegistry,
+  } from '@/lib/diagrams';
   import { parseMarkdown } from '@/lib/markdown';
   import { formatUrlLabel } from '@/lib/navigation';
 
-  // Validated governance overview (sentropic docs/governance, English only).
-  const OVERVIEW_IMAGE = '/images/governance-overview-en.svg';
+  // The foldable toolset diagram the articles embed, as the overview figure.
+  const scene = getDiagramScene('sentropic-tools');
 
   const currentLanguage = $derived(($language === 'en' ? 'en' : 'fr') as Locale);
   let solutions = $state<Solution[]>([]);
@@ -64,13 +71,18 @@
     <Stack gap={8}>
       <Card>
         <Stack gap={3}>
-          <DataImage
-            src={OVERVIEW_IMAGE}
-            alt={$translate('solutions.overviewAlt')}
-            width="100%"
-            height="auto"
-            fit="contain"
-          />
+          {#if scene}
+            <DiagramSceneFigure
+              {...dossierDiagramPreset}
+              document={scene.document}
+              presentation={scene.presentation}
+              hints={scene.hints}
+              registry={shippedSceneRegistry}
+              bindings={shippedSceneBindings}
+              title={$translate('solutions.overviewAlt')}
+              labels={diagramLabels((key) => $translate(key))}
+            />
+          {/if}
           <Typography variant="caption" tone="muted">{$translate('solutions.overviewCaption')}</Typography>
         </Stack>
       </Card>
