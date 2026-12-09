@@ -9,7 +9,15 @@
  * level), fenced code, pipe tables, standalone images, block quotes and
  * thematic breaks. Inline: text, **strong**, *em* / _em_, `code`,
  * [links](url) and bare http(s) URLs. Backslash escapes are honoured.
+ *
+ * Standalone lines can also embed site views: `!vue[Caption](chapter/view)`
+ * (a live view of the Dev-mtl keynote) and `!schema[Caption](diagram-id)`
+ * (a foldable diagram scene). An unknown view or diagram id renders
+ * nothing and logs a build-time warning.
  */
+
+import { isKeynoteView } from '@/lib/keynote';
+import { isDiagram } from '@/lib/diagrams';
 
 export type InlineSegment =
   | { type: 'text'; text: string }
@@ -30,6 +38,8 @@ export type MarkdownBlock =
   | { type: 'code'; language: string; code: string }
   | { type: 'table'; columns: string[]; rows: string[][] }
   | { type: 'image'; src: string; alt: string }
+  | { type: 'keynote'; view: string; caption: string }
+  | { type: 'diagram'; id: string; caption: string }
   | { type: 'quote'; segments: InlineSegment[] }
   | { type: 'hr' };
 
@@ -46,6 +56,13 @@ const ORDERED_ITEM = /^(\s*)\d+[.)]\s+(.*)$/;
 const FENCE = /^\s*(```|~~~)\s*([\w+-]*)\s*$/;
 const HR = /^\s*([-*_])(\s*\1){2,}\s*$/;
 const IMAGE_LINE = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)$/;
+const KEYNOTE_LINE = /^!vue\[([^\]]*)\]\(([\w-]+\/[\w-]+)\)$/;
+const DIAGRAM_LINE = /^!schema\[([^\]]*)\]\(([\w-]+)\)$/;
+
+/** Warn about an embed target no registry knows; the page keeps rendering. */
+function warnUnknownEmbed(kind: string, target: string): void {
+  console.warn(`[markdown] unknown ${kind}: ${target}`);
+}
 const TABLE_SEPARATOR_CELL = /^:?-{3,}:?$/;
 
 function protectEscapes(value: string): string {
@@ -150,6 +167,8 @@ function isBlockStart(line: string): boolean {
     FENCE.test(line) ||
     HR.test(line) ||
     IMAGE_LINE.test(line.trim()) ||
+    KEYNOTE_LINE.test(line.trim()) ||
+    DIAGRAM_LINE.test(line.trim()) ||
     line.trim().startsWith('>') ||
     line.trim().startsWith('|')
   );
@@ -211,6 +230,28 @@ export function parseMarkdown(source: string, options: ParseMarkdownOptions = {}
     const image = line.match(IMAGE_LINE);
     if (image) {
       blocks.push({ type: 'image', alt: image[1], src: image[2] });
+      i += 1;
+      continue;
+    }
+
+    const keynote = line.match(KEYNOTE_LINE);
+    if (keynote) {
+      if (isKeynoteView(keynote[2])) {
+        blocks.push({ type: 'keynote', view: keynote[2], caption: keynote[1] });
+      } else {
+        warnUnknownEmbed('keynote view', keynote[2]);
+      }
+      i += 1;
+      continue;
+    }
+
+    const diagram = line.match(DIAGRAM_LINE);
+    if (diagram) {
+      if (isDiagram(diagram[2])) {
+        blocks.push({ type: 'diagram', id: diagram[2], caption: diagram[1] });
+      } else {
+        warnUnknownEmbed('diagram', diagram[2]);
+      }
       i += 1;
       continue;
     }

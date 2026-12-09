@@ -62,6 +62,31 @@
     "notFoundTitle": "Article introuvable",
     "notFoundBody": "Cet article n'existe pas ou n'est pas disponible dans cette langue."
   },
+  "keynote": {
+    "frameTitle": "Keynote Dev-mtl 2026"
+  },
+  "diagram": {
+    "title": "Le jeu d'outils Sentropic",
+    "navigator": "Navigation du flux",
+    "step": "Étape",
+    "scenario": "Scénario",
+    "node": "Composant",
+    "previous": "Étape précédente",
+    "next": "Étape suivante",
+    "allScenarios": "Tous les scénarios",
+    "controls": "Zoom",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
+    "fit": "Ajuster",
+    "viewAll": "Tout voir",
+    "fullscreen": "Plein écran",
+    "zoomLevel": "Zoom {n} %",
+    "viewport": "Diagramme",
+    "expand": "Déplier {title}",
+    "collapse": "Replier {title}",
+    "contains": "inclut",
+    "legend": "Légende"
+  },
   "about": {
     "name": "Fabien ANTOINE - Expert Indépendant",
     "contactCta": "Contactez-moi"

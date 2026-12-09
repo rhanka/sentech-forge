@@ -62,6 +62,31 @@
     "notFoundTitle": "Article not found",
     "notFoundBody": "This article does not exist or is not available in this language."
   },
+  "keynote": {
+    "frameTitle": "Dev-mtl 2026 keynote"
+  },
+  "diagram": {
+    "title": "The Sentropic toolset",
+    "navigator": "Flow navigation",
+    "step": "Step",
+    "scenario": "Scenario",
+    "node": "Component",
+    "previous": "Previous step",
+    "next": "Next step",
+    "allScenarios": "All scenarios",
+    "controls": "Zoom",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fit": "Fit",
+    "viewAll": "View all",
+    "fullscreen": "Fullscreen",
+    "zoomLevel": "Zoom {n} %",
+    "viewport": "Diagram",
+    "expand": "Expand {title}",
+    "collapse": "Collapse {title}",
+    "contains": "includes",
+    "legend": "Legend"
+  },
   "about": {
     "name": "Fabien ANTOINE - Independent Expert",
     "contactCta": "Contact me"
