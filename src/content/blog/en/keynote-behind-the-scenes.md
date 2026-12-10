@@ -1,6 +1,6 @@
 ---
 id: keynote-behind-the-scenes
-icon: Clapperboard
+icon: camera
 order: 10
 date: 2026-12-15
 readTime: 6 min read

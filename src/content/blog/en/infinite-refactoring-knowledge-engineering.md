@@ -1,6 +1,6 @@
 ---
 id: infinite-refactoring-knowledge-engineering
-icon: Brain
+icon: network
 order: 8
 date: 2026-12-15
 readTime: 6 min read
