@@ -13,6 +13,8 @@
     "ds:verify": "node scripts/verify-ds-only.mjs",
     "seo:verify": "node scripts/seo-verify.mjs",
     "seo:indexing": "node scripts/seo-indexing-audit.mjs",
+    "metrics:weekly": "node scripts/generate-weekly-dev-metrics.mjs",
+    "chart:sloc": "node scripts/generate-weekly-sloc-chart.mjs",
     "test:unit": "vitest run",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots"
