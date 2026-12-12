@@ -1,0 +1,197 @@
+{
+  "documentId": "document:h2a-workflow",
+  "schemaVersion": {
+    "major": 1,
+    "minor": 1
+  },
+  "revision": 0,
+  "profileRefs": [
+    "process@1"
+  ],
+  "typeDefinitions": {},
+  "entities": {
+    "entity:proc-frame": {
+      "id": "entity:proc-frame",
+      "profile": "process@1",
+      "type": "step",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "Framing and spec"
+        },
+        "subtitle": {
+          "kind": "text",
+          "value": "reviewed by two peers"
+        },
+        "kind": {
+          "kind": "enum",
+          "value": "start"
+        }
+      }
+    },
+    "entity:proc-plan": {
+      "id": "entity:proc-plan",
+      "profile": "process@1",
+      "type": "step",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "Plan in batches"
+        },
+        "kind": {
+          "kind": "enum",
+          "value": "task"
+        }
+      }
+    },
+    "entity:proc-dev": {
+      "id": "entity:proc-dev",
+      "profile": "process@1",
+      "type": "step",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "Development and tests"
+        },
+        "kind": {
+          "kind": "enum",
+          "value": "task"
+        }
+      }
+    },
+    "entity:proc-review": {
+      "id": "entity:proc-review",
+      "profile": "process@1",
+      "type": "step",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "Review and merge"
+        },
+        "kind": {
+          "kind": "enum",
+          "value": "task"
+        }
+      }
+    },
+    "entity:proc-prod": {
+      "id": "entity:proc-prod",
+      "profile": "process@1",
+      "type": "step",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "Production"
+        },
+        "subtitle": {
+          "kind": "text",
+          "value": "acceptance recorded"
+        },
+        "kind": {
+          "kind": "enum",
+          "value": "end"
+        }
+      }
+    }
+  },
+  "relations": {
+    "relation:proc-frame-plan": {
+      "id": "relation:proc-frame-plan",
+      "profile": "process@1",
+      "type": "transition",
+      "endpoints": [
+        {
+          "role": "source",
+          "target": "entity:proc-frame"
+        },
+        {
+          "role": "target",
+          "target": "entity:proc-plan"
+        }
+      ],
+      "attributes": {
+        "kind": {
+          "kind": "enum",
+          "value": "normal"
+        }
+      }
+    },
+    "relation:proc-plan-dev": {
+      "id": "relation:proc-plan-dev",
+      "profile": "process@1",
+      "type": "transition",
+      "endpoints": [
+        {
+          "role": "source",
+          "target": "entity:proc-plan"
+        },
+        {
+          "role": "target",
+          "target": "entity:proc-dev"
+        }
+      ],
+      "attributes": {
+        "kind": {
+          "kind": "enum",
+          "value": "normal"
+        }
+      }
+    },
+    "relation:proc-dev-review": {
+      "id": "relation:proc-dev-review",
+      "profile": "process@1",
+      "type": "transition",
+      "endpoints": [
+        {
+          "role": "source",
+          "target": "entity:proc-dev"
+        },
+        {
+          "role": "target",
+          "target": "entity:proc-review"
+        }
+      ],
+      "attributes": {
+        "kind": {
+          "kind": "enum",
+          "value": "normal"
+        }
+      }
+    },
+    "relation:proc-review-prod": {
+      "id": "relation:proc-review-prod",
+      "profile": "process@1",
+      "type": "transition",
+      "endpoints": [
+        {
+          "role": "source",
+          "target": "entity:proc-review"
+        },
+        {
+          "role": "target",
+          "target": "entity:proc-prod"
+        }
+      ],
+      "attributes": {
+        "kind": {
+          "kind": "enum",
+          "value": "normal"
+        }
+      }
+    }
+  },
+  "ports": {},
+  "resources": {},
+  "extensions": [
+    {
+      "namespace": "sentropic:process-flow",
+      "schemaVersion": "1",
+      "scope": {
+        "kind": "document"
+      },
+      "validation": "validated",
+      "contentHash": "fnv1a64:43f2755f3925c1fe",
+      "source": "{\"direction\":\"TB\"}"
+    }
+  ]
+}

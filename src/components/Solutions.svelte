@@ -31,10 +31,10 @@
   import { parseMarkdown } from '@/lib/markdown';
   import { formatUrlLabel } from '@/lib/navigation';
 
-  // The foldable toolset diagram the articles embed, as the overview figure.
-  const scene = getDiagramScene('sentropic-tools');
-
   const currentLanguage = $derived(($language === 'en' ? 'en' : 'fr') as Locale);
+
+  // The foldable toolset diagram the articles embed, as the overview figure.
+  const scene = $derived(getDiagramScene('sentropic-tools', currentLanguage));
   let solutions = $state<Solution[]>([]);
   let caseTitles = $state<Record<string, string>>({});
   let loading = $state(true);

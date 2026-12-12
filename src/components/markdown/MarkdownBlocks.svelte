@@ -114,7 +114,7 @@
         {/if}
       </Stack>
     {:else if block.type === 'diagram'}
-      {@const scene = getDiagramScene(block.id)}
+      {@const scene = getDiagramScene(block.id, currentLanguage)}
       {#if scene}
         <Stack gap={2}>
           <DiagramSceneFigure

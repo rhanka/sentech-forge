@@ -1,0 +1,250 @@
+{
+  "documentId": "document:cluster-mesh-federation",
+  "schemaVersion": {
+    "major": 1,
+    "minor": 1
+  },
+  "revision": 0,
+  "profileRefs": [
+    "generic@2"
+  ],
+  "typeDefinitions": {},
+  "entities": {
+    "entity:local": {
+      "id": "entity:local",
+      "profile": "generic@2",
+      "type": "container",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "Local workstation"
+        }
+      }
+    },
+    "entity:cli": {
+      "id": "entity:cli",
+      "profile": "generic@2",
+      "type": "node",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "Command-line agents"
+        }
+      }
+    },
+    "entity:tools": {
+      "id": "entity:tools",
+      "profile": "generic@2",
+      "type": "node",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "Local tools"
+        }
+      }
+    },
+    "entity:server": {
+      "id": "entity:server",
+      "profile": "generic@2",
+      "type": "container",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "Sentropic server"
+        }
+      }
+    },
+    "entity:rights": {
+      "id": "entity:rights",
+      "profile": "generic@2",
+      "type": "node",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "cluster-mesh: rights and audit"
+        }
+      }
+    },
+    "entity:llmmesh": {
+      "id": "entity:llmmesh",
+      "profile": "generic@2",
+      "type": "node",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "LLM mesh and MCP connectors"
+        }
+      }
+    },
+    "entity:partner": {
+      "id": "entity:partner",
+      "profile": "generic@2",
+      "type": "container",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "Partner organisation"
+        }
+      }
+    },
+    "entity:remote": {
+      "id": "entity:remote",
+      "profile": "generic@2",
+      "type": "node",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "Remote Sentropic server"
+        }
+      }
+    }
+  },
+  "relations": {
+    "relation:in-cli": {
+      "id": "relation:in-cli",
+      "profile": "generic@2",
+      "type": "contains",
+      "endpoints": [
+        {
+          "role": "parent",
+          "target": "entity:local"
+        },
+        {
+          "role": "child",
+          "target": "entity:cli"
+        }
+      ],
+      "attributes": {}
+    },
+    "relation:in-tools": {
+      "id": "relation:in-tools",
+      "profile": "generic@2",
+      "type": "contains",
+      "endpoints": [
+        {
+          "role": "parent",
+          "target": "entity:local"
+        },
+        {
+          "role": "child",
+          "target": "entity:tools"
+        }
+      ],
+      "attributes": {}
+    },
+    "relation:in-rights": {
+      "id": "relation:in-rights",
+      "profile": "generic@2",
+      "type": "contains",
+      "endpoints": [
+        {
+          "role": "parent",
+          "target": "entity:server"
+        },
+        {
+          "role": "child",
+          "target": "entity:rights"
+        }
+      ],
+      "attributes": {}
+    },
+    "relation:in-llmmesh": {
+      "id": "relation:in-llmmesh",
+      "profile": "generic@2",
+      "type": "contains",
+      "endpoints": [
+        {
+          "role": "parent",
+          "target": "entity:server"
+        },
+        {
+          "role": "child",
+          "target": "entity:llmmesh"
+        }
+      ],
+      "attributes": {}
+    },
+    "relation:in-remote": {
+      "id": "relation:in-remote",
+      "profile": "generic@2",
+      "type": "contains",
+      "endpoints": [
+        {
+          "role": "parent",
+          "target": "entity:partner"
+        },
+        {
+          "role": "child",
+          "target": "entity:remote"
+        }
+      ],
+      "attributes": {}
+    },
+    "relation:session": {
+      "id": "relation:session",
+      "profile": "generic@2",
+      "type": "link",
+      "endpoints": [
+        {
+          "role": "source",
+          "target": "entity:local"
+        },
+        {
+          "role": "target",
+          "target": "entity:server"
+        }
+      ],
+      "attributes": {
+        "label": {
+          "kind": "text",
+          "value": "controlled session"
+        }
+      }
+    },
+    "relation:federation": {
+      "id": "relation:federation",
+      "profile": "generic@2",
+      "type": "link",
+      "endpoints": [
+        {
+          "role": "source",
+          "target": "entity:server"
+        },
+        {
+          "role": "target",
+          "target": "entity:partner"
+        }
+      ],
+      "attributes": {
+        "label": {
+          "kind": "text",
+          "value": "planned federation"
+        }
+      }
+    }
+  },
+  "ports": {},
+  "resources": {},
+  "extensions": [
+    {
+      "namespace": "sentropic:diagram-presentation",
+      "schemaVersion": "2",
+      "scope": {
+        "kind": "document"
+      },
+      "validation": "validated",
+      "contentHash": "fnv1a64:9e423f7ec4a57cb0",
+      "source": "{\"anatomy\":\"v1\",\"entities\":{\"entity:cli\":{\"anatomy\":\"v1\",\"icon\":\"robot\",\"text\":{\"kicker\":\"CLI\",\"body\":\"Agents on the local workstation\",\"footer\":\"local workstation\"}},\"entity:tools\":{\"anatomy\":\"v1\",\"icon\":\"window\",\"text\":{\"kicker\":\"local tools\",\"body\":\"Files and tools on the workstation\",\"footer\":\"local workstation\"}},\"entity:rights\":{\"anatomy\":\"v1\",\"icon\":\"check\",\"text\":{\"title\":\"cluster-mesh: rights\",\"kicker\":\"cluster-mesh\",\"body\":\"Delegated rights and audit\",\"footer\":\"Sentropic server\"}},\"entity:llmmesh\":{\"anatomy\":\"v1\",\"icon\":\"llm\",\"text\":{\"title\":\"LLM mesh and MCP\",\"kicker\":\"llm-mesh · MCP\",\"body\":\"Providers and 15 connectors\",\"footer\":\"Sentropic server\"}},\"entity:remote\":{\"anatomy\":\"v1\",\"icon\":\"cloud\",\"text\":{\"title\":\"Remote server\",\"kicker\":\"Remote Sentropic\",\"body\":\"Partner organisation server\",\"footer\":\"planned federation\"}}}}"
+    },
+    {
+      "namespace": "sentropic:ds-layout-hints",
+      "schemaVersion": "2",
+      "scope": {
+        "kind": "document"
+      },
+      "validation": "validated",
+      "contentHash": "fnv1a64:ab79f987c69c495c",
+      "source": "{\"vocabulary\":\"ds-layout-hints@2\",\"mode\":\"stage-columns\",\"grids\":{\"root\":{\"stage_columns\":[\"pile\"],\"transverse_bands\":[{\"id\":\"local\",\"items\":[\"entity:local\"]},{\"id\":\"serveur\",\"items\":[\"entity:server\"]},{\"id\":\"partenaire\",\"items\":[\"entity:partner\"]}],\"cells\":{\"entity:local\":{\"column\":\"pile\"},\"entity:server\":{\"column\":\"pile\"},\"entity:partner\":{\"column\":\"pile\"}}}}}"
+    }
+  ]
+}
