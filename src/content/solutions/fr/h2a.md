@@ -19,6 +19,8 @@ h2a coordonne humains et agents IA, et trace avec Track chaque demande jusqu'à 
 - **Dossiers de décision** : les choix structurants sont présentés à l'humain avec options, conséquences et recommandation, puis consignés.
 - **Coordination multi-agents** : plusieurs agents et modèles travaillent sur un même espace, avec des rôles et des vérifications explicites.
 
+!schema[Le workflow h2a, de l'idée à la mise en production](h2a-workflow)
+
 ### Cas d'usage
 
 - **SDLC et sécurité augmentés par l'IA** : harnais de développement, revues et suivi jusqu'à la production.

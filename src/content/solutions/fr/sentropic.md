@@ -1,7 +1,7 @@
 ---
 id: sentropic
 title: Sentropic
-subtitle: Plateforme agentique open source
+subtitle: Exécution distribuée et délégation des agents
 order: 3
 icon: Sparkles
 url: [https://sentropic.sent-tech.ca, https://github.com/rhanka/sentropic]
@@ -12,14 +12,17 @@ cases:
   - tax-accounting
 ---
 
-Sentropic est une plateforme agentique open source : idéation de cas d'usage IA, LLM mesh pour accéder à plusieurs fournisseurs de modèles, et 15 connecteurs MCP.
+Exécutez vos fonctions au plus près de vos données et de vos outils, du poste local au serveur. L'architecture cluster-mesh étend ce principe aux organisations fédérées.
 
 ### Proposition de valeur
 
-- **Idéation** : générer, évaluer et prioriser des cas d'usage IA à partir du contexte d'une organisation.
-- **LLM mesh** : découpler les applications du choix des fournisseurs et des modèles.
-- **15 connecteurs MCP** : brancher des agents sur les outils de l'entreprise.
+- **Du poste au serveur** : vos postes et vos agents en ligne de commande se rattachent à votre serveur Sentropic.
+- **Droits et délégations des agents** (architecture cible) : chaque action d'agent repose sur un mandat court, limité à une ressource et à une capacité. Un rôle déclaré ne suffit pas.
+- **Vers la fédération** : les interfaces fédérées sont définies et l'échange de jetons standard est en place. La fédération entre serveurs reste à construire.
+- **Idéation, LLM mesh et 15 connecteurs MCP** : cas d'usage IA, fournisseurs de modèles et outils de l'entreprise sur la même plateforme.
 - **Open source** : code public, déployable chez vous.
+
+!schema[Topologie cluster-mesh : poste local, serveur et organisation partenaire](cluster-mesh-federation)
 
 ### Cas d'usage
 

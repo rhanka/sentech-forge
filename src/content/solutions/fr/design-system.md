@@ -1,7 +1,7 @@
 ---
 id: design-system
 title: Design system
-subtitle: Composants et diagrammes partagés
+subtitle: Composants, dataviz et diagrammes métier
 order: 4
 icon: Palette
 url: https://design-system.sent-tech.ca
@@ -11,13 +11,16 @@ cases:
   - airbus-bpmn
 ---
 
-Un design system pour Svelte, React, Vue et Angular, avec 150 thèmes : les mêmes composants et diagrammes, d'une application à l'autre.
+Plus de 300 composants pour Svelte, React, Vue et Angular : 204 composants d'interface et 119 composants de dataviz, avec des diagrammes métier rendus par le même système.
 
 ### Proposition de valeur
 
-- **Quatre frameworks** : composants Svelte, React, Vue et Angular.
-- **150 thèmes** : adapter une application à votre identité visuelle sans la réécrire.
-- **Diagrammes** : composants de diagrammes, dont BPMN, réutilisables par les agents pour produire des livrables lisibles.
+- **Composants d'interface** : 204 composants, de la navigation aux formulaires et au chat.
+- **Dataviz** : 119 composants, dont 87 graphiques, 4 grilles de données et 21 tableaux de bord, du diagramme de Sankey au Gantt.
+- **Diagrammes métier** : ArchiMate, BPMN, processus, flux de données, entité-relation, séquence, UML et machines à états.
+- **151 thèmes** : votre charte graphique appliquée à toutes vos applications, sans réécriture.
+
+!schema[Architecture métier, applicative et technique en ArchiMate](ds-archimate)
 
 ### Cas d'usage
 

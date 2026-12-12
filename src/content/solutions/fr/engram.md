@@ -1,7 +1,7 @@
 ---
 id: engram
 title: Engram
-subtitle: Mémoire en graphe avec provenance
+subtitle: Mémoire en graphe pour les agents, un « LLM wiki » enrichi
 order: 2
 icon: BrainCircuit
 url: https://github.com/rhanka/engram
@@ -11,12 +11,15 @@ cases:
   - sdlc-security
 ---
 
-Engram transforme documents et code en mémoire en graphe : entités, relations et provenance de chaque information. Paquet npm public.
+Engram structure vos documents et votre code en graphe, publié comme un wiki que vos agents parcourent. Chaque information garde sa source.
 
 ### Proposition de valeur
 
 - **Provenance** : chaque réponse renvoie aux sources dont elle provient.
-- **Meilleur contexte pour les agents** : une mémoire structurée plutôt qu'une simple recherche de passages.
+- **Wiki pour les agents** : vos agents explorent des pages reliées plutôt que des extraits isolés.
+- **Recherche automatique** (en spécification) : une boucle d'extraction d'information évaluée par benchmark. Seuls les modèles qui passent le banc de mesure enrichissent la mémoire.
+- **Mémoire dormante** (en conception) : la mémoire se consolide hors des heures de travail. Un modèle rédige, un autre vérifie.
+- **Suivi des consommations** : un bilan de tokens accompagne chaque exécution.
 - **Ouvert** : paquet npm public, intégrable dans vos applications.
 
 ### Cas d'usage
