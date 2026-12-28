@@ -6,90 +6,62 @@
   },
   "revision": 0,
   "profileRefs": [
-    "process@1"
+    "generic@2"
   ],
   "typeDefinitions": {},
   "entities": {
     "entity:proc-frame": {
       "id": "entity:proc-frame",
-      "profile": "process@1",
-      "type": "step",
+      "profile": "generic@2",
+      "type": "node",
       "attributes": {
         "name": {
           "kind": "text",
           "value": "Framing and spec"
-        },
-        "subtitle": {
-          "kind": "text",
-          "value": "reviewed by two peers"
-        },
-        "kind": {
-          "kind": "enum",
-          "value": "start"
         }
       }
     },
     "entity:proc-plan": {
       "id": "entity:proc-plan",
-      "profile": "process@1",
-      "type": "step",
+      "profile": "generic@2",
+      "type": "node",
       "attributes": {
         "name": {
           "kind": "text",
           "value": "Plan in batches"
-        },
-        "kind": {
-          "kind": "enum",
-          "value": "task"
         }
       }
     },
     "entity:proc-dev": {
       "id": "entity:proc-dev",
-      "profile": "process@1",
-      "type": "step",
+      "profile": "generic@2",
+      "type": "node",
       "attributes": {
         "name": {
           "kind": "text",
           "value": "Development and tests"
-        },
-        "kind": {
-          "kind": "enum",
-          "value": "task"
         }
       }
     },
     "entity:proc-review": {
       "id": "entity:proc-review",
-      "profile": "process@1",
-      "type": "step",
+      "profile": "generic@2",
+      "type": "node",
       "attributes": {
         "name": {
           "kind": "text",
           "value": "Review and merge"
-        },
-        "kind": {
-          "kind": "enum",
-          "value": "task"
         }
       }
     },
     "entity:proc-prod": {
       "id": "entity:proc-prod",
-      "profile": "process@1",
-      "type": "step",
+      "profile": "generic@2",
+      "type": "node",
       "attributes": {
         "name": {
           "kind": "text",
           "value": "Production"
-        },
-        "subtitle": {
-          "kind": "text",
-          "value": "acceptance recorded"
-        },
-        "kind": {
-          "kind": "enum",
-          "value": "end"
         }
       }
     }
@@ -97,8 +69,8 @@
   "relations": {
     "relation:proc-frame-plan": {
       "id": "relation:proc-frame-plan",
-      "profile": "process@1",
-      "type": "transition",
+      "profile": "generic@2",
+      "type": "link",
       "endpoints": [
         {
           "role": "source",
@@ -109,17 +81,12 @@
           "target": "entity:proc-plan"
         }
       ],
-      "attributes": {
-        "kind": {
-          "kind": "enum",
-          "value": "normal"
-        }
-      }
+      "attributes": {}
     },
     "relation:proc-plan-dev": {
       "id": "relation:proc-plan-dev",
-      "profile": "process@1",
-      "type": "transition",
+      "profile": "generic@2",
+      "type": "link",
       "endpoints": [
         {
           "role": "source",
@@ -130,17 +97,12 @@
           "target": "entity:proc-dev"
         }
       ],
-      "attributes": {
-        "kind": {
-          "kind": "enum",
-          "value": "normal"
-        }
-      }
+      "attributes": {}
     },
     "relation:proc-dev-review": {
       "id": "relation:proc-dev-review",
-      "profile": "process@1",
-      "type": "transition",
+      "profile": "generic@2",
+      "type": "link",
       "endpoints": [
         {
           "role": "source",
@@ -151,17 +113,12 @@
           "target": "entity:proc-review"
         }
       ],
-      "attributes": {
-        "kind": {
-          "kind": "enum",
-          "value": "normal"
-        }
-      }
+      "attributes": {}
     },
     "relation:proc-review-prod": {
       "id": "relation:proc-review-prod",
-      "profile": "process@1",
-      "type": "transition",
+      "profile": "generic@2",
+      "type": "link",
       "endpoints": [
         {
           "role": "source",
@@ -172,26 +129,31 @@
           "target": "entity:proc-prod"
         }
       ],
-      "attributes": {
-        "kind": {
-          "kind": "enum",
-          "value": "normal"
-        }
-      }
+      "attributes": {}
     }
   },
   "ports": {},
   "resources": {},
   "extensions": [
     {
-      "namespace": "sentropic:process-flow",
-      "schemaVersion": "1",
+      "namespace": "sentropic:diagram-presentation",
+      "schemaVersion": "2",
       "scope": {
         "kind": "document"
       },
       "validation": "validated",
-      "contentHash": "fnv1a64:43f2755f3925c1fe",
-      "source": "{\"direction\":\"TB\"}"
+      "contentHash": "fnv1a64:59c672ad955e2ee3",
+      "source": "{\"anatomy\":\"v1\",\"entities\":{\"entity:proc-frame\":{\"anatomy\":\"v1\",\"icon\":\"document\",\"text\":{\"kicker\":\"Step 1\",\"title\":\"Framing and spec\",\"footer\":\"h2a workflow\",\"body\":\"reviewed by two peers\"}},\"entity:proc-plan\":{\"anatomy\":\"v1\",\"icon\":\"cluster\",\"text\":{\"kicker\":\"Step 2\",\"title\":\"Plan in batches\",\"footer\":\"h2a workflow\"}},\"entity:proc-dev\":{\"anatomy\":\"v1\",\"icon\":\"robot\",\"text\":{\"kicker\":\"Step 3\",\"title\":\"Development and tests\",\"footer\":\"h2a workflow\"}},\"entity:proc-review\":{\"anatomy\":\"v1\",\"icon\":\"people\",\"text\":{\"kicker\":\"Step 4\",\"title\":\"Review and merge\",\"footer\":\"h2a workflow\"}},\"entity:proc-prod\":{\"anatomy\":\"v1\",\"icon\":\"release\",\"text\":{\"kicker\":\"Step 5\",\"title\":\"Production\",\"footer\":\"h2a workflow\",\"body\":\"acceptance recorded\"}}}}"
+    },
+    {
+      "namespace": "sentropic:ds-layout-hints",
+      "schemaVersion": "2",
+      "scope": {
+        "kind": "document"
+      },
+      "validation": "validated",
+      "contentHash": "fnv1a64:670a976b8f4e4d7f",
+      "source": "{\"vocabulary\":\"ds-layout-hints@2\",\"mode\":\"stage-columns\",\"grids\":{\"root\":{\"stage_columns\":[\"pile\"],\"transverse_bands\":[{\"id\":\"etape-1\",\"items\":[\"entity:proc-frame\"]},{\"id\":\"etape-2\",\"items\":[\"entity:proc-plan\"]},{\"id\":\"etape-3\",\"items\":[\"entity:proc-dev\"]},{\"id\":\"etape-4\",\"items\":[\"entity:proc-review\"]},{\"id\":\"etape-5\",\"items\":[\"entity:proc-prod\"]}],\"cells\":{\"entity:proc-frame\":{\"column\":\"pile\"},\"entity:proc-plan\":{\"column\":\"pile\"},\"entity:proc-dev\":{\"column\":\"pile\"},\"entity:proc-review\":{\"column\":\"pile\"},\"entity:proc-prod\":{\"column\":\"pile\"}}}}}"
     }
   ]
 }

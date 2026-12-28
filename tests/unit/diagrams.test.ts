@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { getDiagramScene, isDiagram, type DiagramScene } from '@/lib/diagrams';
 import { parseMarkdown } from '@/lib/markdown';
 
-type PresentationEntry = { form: string; text: { title?: string } };
+type PresentationEntry = {
+  form: string;
+  text: { title?: string; body?: string; kicker?: string; footer?: string };
+};
 
 function entriesOf(scene: DiagramScene | undefined): PresentationEntry[] {
   return Object.values(scene?.presentation.entities ?? {}) as PresentationEntry[];
@@ -24,7 +27,7 @@ function attributeValue(scene: DiagramScene | undefined, refId: string, name: st
 const NEW_SCENES = [
   { id: 'ds-archimate', profile: 'archimate@2' },
   { id: 'cluster-mesh-federation', profile: 'generic@2' },
-  { id: 'h2a-workflow', profile: 'process@1' },
+  { id: 'h2a-workflow', profile: 'generic@2' },
 ] as const;
 
 describe('Solutions diagram registry', () => {
@@ -129,37 +132,102 @@ describe('cluster-mesh-federation scene', () => {
 });
 
 describe('h2a-workflow scene', () => {
-  it('keeps the empty presentation so steps paint as native process boxes', () => {
-    for (const lang of ['fr', 'en'] as const) {
-      const scene = getDiagramScene('h2a-workflow', lang);
-      expect(scene?.presentation.entities).toEqual({});
-      expect(scene?.presentation.contractPin).toBeTypeOf('object');
-    }
-  });
-
-  it('carries five steps from start to end with their flow direction', () => {
-    const fr = getDiagramScene('h2a-workflow', 'fr');
-    const steps = Object.values(fr?.document.entities ?? {}) as { attributes: Record<string, { value?: unknown }> }[];
-    expect(steps.map((step) => step.attributes.name?.value)).toEqual([
+  const expectedTitles = {
+    fr: [
       'Cadrage et spécification',
       'Plan en lots',
       'Développement et tests',
       'Revue et fusion',
       'Mise en production',
-    ]);
-    expect(steps.map((step) => step.attributes.kind?.value)).toEqual([
-      'start',
-      'task',
-      'task',
-      'task',
-      'end',
-    ]);
-    expect(attributeValue(fr, 'entity:proc-frame', 'subtitle')).toBe('revue par deux pairs');
-    expect(attributeValue(fr, 'entity:proc-prod', 'subtitle')).toBe('acceptation enregistrée');
-    expect(Object.keys(fr?.document.relations ?? {})).toHaveLength(4);
+    ],
+    en: [
+      'Framing and spec',
+      'Plan in batches',
+      'Development and tests',
+      'Review and merge',
+      'Production',
+    ],
+  } as const;
 
-    const en = getDiagramScene('h2a-workflow', 'en');
-    expect(attributeValue(en, 'entity:proc-frame', 'name')).toBe('Framing and spec');
-    expect(attributeValue(en, 'entity:proc-prod', 'subtitle')).toBe('acceptance recorded');
+  it('titles every step as an atlas card, complete and in order, in both languages', () => {
+    for (const lang of ['fr', 'en'] as const) {
+      const scene = getDiagramScene('h2a-workflow', lang);
+      const entries = entriesOf(scene);
+      expect(entries).toHaveLength(Object.keys(scene?.document.entities ?? {}).length);
+      expect(entries.every((entry) => entry.form === 'card')).toBe(true);
+      expect(titlesOf(scene)).toEqual([...expectedTitles[lang]]);
+      expect(scene?.presentation.contractPin).toBeTypeOf('object');
+    }
+  });
+
+  it('paints a context footer on every card, in both languages', () => {
+    const footers = (lang: 'fr' | 'en') =>
+      entriesOf(getDiagramScene('h2a-workflow', lang)).map((entry) => entry.text.footer ?? '');
+    expect(footers('fr')).toEqual(Array(5).fill('workflow h2a'));
+    expect(footers('en')).toEqual(Array(5).fill('h2a workflow'));
+  });
+
+  it('paints the first and last subtitles as the card body, in both languages', () => {
+    const bodies = (lang: 'fr' | 'en') =>
+      entriesOf(getDiagramScene('h2a-workflow', lang)).map((entry) => entry.text.body ?? '');
+    expect(bodies('fr')).toEqual([
+      'revue par deux pairs',
+      '',
+      '',
+      '',
+      'acceptation enregistrée',
+    ]);
+    expect(bodies('en')).toEqual([
+      'reviewed by two peers',
+      '',
+      '',
+      '',
+      'acceptance recorded',
+    ]);
+  });
+
+  it('keeps the five step names as entity names, in order', () => {
+    for (const lang of ['fr', 'en'] as const) {
+      const scene = getDiagramScene('h2a-workflow', lang);
+      const names = (Object.values(scene?.document.entities ?? {}) as { attributes: Record<string, { value?: unknown }> }[]).map(
+        (entity) => entity.attributes.name?.value,
+      );
+      expect(names).toEqual([...expectedTitles[lang]]);
+    }
+  });
+
+  it('links the five steps top to bottom with four plain links', () => {
+    for (const lang of ['fr', 'en'] as const) {
+      const scene = getDiagramScene('h2a-workflow', lang);
+      const relations = Object.values(scene?.document.relations ?? {}) as {
+        type: string;
+        endpoints: { role: string; target: string }[];
+        attributes: Record<string, unknown>;
+      }[];
+      expect(relations).toHaveLength(4);
+      expect(relations.every((relation) => relation.type === 'link')).toBe(true);
+      expect(relations.every((relation) => Object.keys(relation.attributes).length === 0)).toBe(true);
+      const chain = relations.flatMap((relation) =>
+        relation.endpoints.filter((endpoint) => endpoint.role === 'source').map((endpoint) => endpoint.target),
+      );
+      chain.push(relations[relations.length - 1].endpoints.find((endpoint) => endpoint.role === 'target')?.target ?? '');
+      expect(chain).toEqual([
+        'entity:proc-frame',
+        'entity:proc-plan',
+        'entity:proc-dev',
+        'entity:proc-review',
+        'entity:proc-prod',
+      ]);
+    }
+  });
+
+  it('carries the presentation and layout-hints extensions, and no process-flow one', () => {
+    for (const lang of ['fr', 'en'] as const) {
+      const scene = getDiagramScene('h2a-workflow', lang);
+      const namespaces = ((scene?.document as { extensions?: { namespace: string }[] }).extensions ?? []).map(
+        (extension) => extension.namespace,
+      );
+      expect(namespaces).toEqual(['sentropic:diagram-presentation', 'sentropic:ds-layout-hints']);
+    }
   });
 });

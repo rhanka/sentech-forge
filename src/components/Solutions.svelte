@@ -81,6 +81,7 @@
               bindings={shippedSceneBindings}
               title={$translate('solutions.overviewAlt')}
               labels={diagramLabels((key) => $translate(key))}
+              locale={currentLanguage === 'fr' ? 'fr-CA' : 'en'}
             />
           {/if}
           <Typography variant="caption" tone="muted">{$translate('solutions.overviewCaption')}</Typography>

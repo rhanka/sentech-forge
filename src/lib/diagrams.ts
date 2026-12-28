@@ -2,12 +2,11 @@
  * Foldable Sentropic diagram scenes for `DiagramSceneFigure`.
  *
  * A scene is a semantic document (entities, relations, ports) of one of the
- * profiles the shipped registry carries — `generic@2`, `archimate@2`,
- * `process@1` — whose JSON can carry the `sentropic:diagram-presentation`
- * extension (per-entity card texts and icons), the
+ * profiles the shipped registry carries — `generic@2`, `archimate@2` —
+ * whose JSON can carry the `sentropic:diagram-presentation` extension
+ * (per-entity card texts and icons) and the
  * `sentropic:ds-layout-hints` extension (declaration order, the
- * `ds-layout-hints@2` vocabulary) and, for `process@1`, the
- * `sentropic:process-flow` direction. This module assembles the figure's
+ * `ds-layout-hints@2` vocabulary). This module assembles the figure's
  * props from that JSON: the document as shipped, the presentation keyed by
  * occurrence ref, and the lowered layout hints. The registry and executor
  * bindings are the ones the `@sentropic/diagram-canvas` engine ships.
@@ -52,7 +51,6 @@ interface SceneEntityLike {
 
 /** The slice of a scene JSON document this assembly reads. */
 interface SceneSourceLike {
-  profileRefs?: string[];
   entities: Record<string, SceneEntityLike>;
   extensions?: SceneExtension[];
 }
@@ -102,48 +100,36 @@ export interface DiagramScene {
  * entity (containers included, so zones fold), the form falling back to the
  * entity type, and the title falling back to the entity name — without a
  * title the figure draws bare labels instead of cards and zones.
- *
- * `process@1` is the exception: the engine paints its own boxes from the
- * document (steps in their kinds), and a non-empty presentation would
- * replace them with generic cards, so the scene keeps the empty one.
  */
 function assembleScene(source: SceneSourceLike): DiagramScene {
   const presentationSource = extensionSource(source, 'sentropic:diagram-presentation');
   const hintsSource = extensionSource(source, 'sentropic:ds-layout-hints');
-  const paintsOwnBoxes = (source.profileRefs ?? []).includes('process@1');
 
-  const presentation = (paintsOwnBoxes
-    ? {
-        contractPin: DIAGRAM_PRESENTATION_V2_CONTRACT_PIN,
-        entities: {},
-        legends: {},
-        categoryTokens: [],
-      }
-    : {
-        contractPin: DIAGRAM_PRESENTATION_V2_CONTRACT_PIN,
-        entities: Object.fromEntries(
-          Object.values(source.entities).map((entity) => {
-            const override =
-              presentationSource.entities?.[occurrenceKey(entity.id)] ??
-              presentationSource.entities?.[entity.id];
-            const anatomy = override?.anatomy ?? presentationSource.anatomy;
-            const title = override?.text?.title ?? defaultTitleForEntity(entity);
-            const text = override?.text === undefined ? { title } : { title, ...override.text };
-            return [
-              occurrenceKey(entity.id),
-              {
-                form: override?.form ?? defaultFormForEntity(entity),
-                text,
-                ...(anatomy === undefined ? {} : { anatomy }),
-                ...(override?.icon === undefined ? {} : { icon: override.icon }),
-                ...(override?.categoryRef === undefined ? {} : { categoryRef: override.categoryRef }),
-              },
-            ];
-          }),
-        ),
-        legends: {},
-        categoryTokens: [],
-      }) as unknown as ScenePresentation;
+  const presentation = {
+    contractPin: DIAGRAM_PRESENTATION_V2_CONTRACT_PIN,
+    entities: Object.fromEntries(
+      Object.values(source.entities).map((entity) => {
+        const override =
+          presentationSource.entities?.[occurrenceKey(entity.id)] ??
+          presentationSource.entities?.[entity.id];
+        const anatomy = override?.anatomy ?? presentationSource.anatomy;
+        const title = override?.text?.title ?? defaultTitleForEntity(entity);
+        const text = override?.text === undefined ? { title } : { title, ...override.text };
+        return [
+          occurrenceKey(entity.id),
+          {
+            form: override?.form ?? defaultFormForEntity(entity),
+            text,
+            ...(anatomy === undefined ? {} : { anatomy }),
+            ...(override?.icon === undefined ? {} : { icon: override.icon }),
+            ...(override?.categoryRef === undefined ? {} : { categoryRef: override.categoryRef }),
+          },
+        ];
+      }),
+    ),
+    legends: {},
+    categoryTokens: [],
+  } as unknown as ScenePresentation;
 
   return {
     // The semantic document, extensions included (the engine reads the entities).

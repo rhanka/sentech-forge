@@ -126,6 +126,7 @@
             bindings={shippedSceneBindings}
             title={block.caption || $translate('diagram.title')}
             labels={diagramLabels((key) => $translate(key))}
+            locale={currentLanguage === 'fr' ? 'fr-CA' : 'en'}
           />
           {#if block.caption}
             <Typography variant="caption" tone="muted">{block.caption}</Typography>
