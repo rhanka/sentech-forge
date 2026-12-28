@@ -20,10 +20,10 @@
     "test:visual:update": "playwright test --update-snapshots"
   },
   "dependencies": {
-    "@sentropic/design-system-svelte": "^0.75.1",
+    "@sentropic/design-system-svelte": "^0.76.0",
     "@sentropic/design-system-themes": "^0.23.3",
     "@sentropic/design-system-tokens": "^0.23.3",
-    "@sentropic/diagram-canvas": "^0.36.0",
+    "@sentropic/diagram-canvas": "^0.37.0",
     "@sentropic/diagram-core": "^0.23.0",
     "i18next": "^25.8.13",
     "svelte": "^5.53.2"
