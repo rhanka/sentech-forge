@@ -1,5 +1,5 @@
 import i18n from 'i18next';
-import { writable } from 'svelte/store';
+import { derived, writable } from 'svelte/store';
 import fr from './locales/fr.json';
 import en from './locales/en.json';
 
@@ -90,6 +90,9 @@ export function t(key: string, fallback?: string): string {
   }
   return translated;
 }
+
+/** Reactive translator: `$translate('key')` re-renders when the language changes. */
+export const translate = derived(language, () => (key: string, fallback?: string) => t(key, fallback));
 
 export async function setLanguage(nextLanguage: AppLanguage) {
   await i18n.changeLanguage(nextLanguage);

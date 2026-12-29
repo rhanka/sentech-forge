@@ -3,6 +3,8 @@ id: justice
 icon: Scale
 order: 1
 category: [Strategy, Architecture, Innovation]
+group: strategy-architecture
+offer: architecture
 published: true
 ---
 

@@ -1,0 +1,159 @@
+{
+  "documentId": "document:h2a-workflow",
+  "schemaVersion": {
+    "major": 1,
+    "minor": 1
+  },
+  "revision": 0,
+  "profileRefs": [
+    "generic@2"
+  ],
+  "typeDefinitions": {},
+  "entities": {
+    "entity:proc-frame": {
+      "id": "entity:proc-frame",
+      "profile": "generic@2",
+      "type": "node",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "Cadrage et spécification"
+        }
+      }
+    },
+    "entity:proc-plan": {
+      "id": "entity:proc-plan",
+      "profile": "generic@2",
+      "type": "node",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "Plan en lots"
+        }
+      }
+    },
+    "entity:proc-dev": {
+      "id": "entity:proc-dev",
+      "profile": "generic@2",
+      "type": "node",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "Développement et tests"
+        }
+      }
+    },
+    "entity:proc-review": {
+      "id": "entity:proc-review",
+      "profile": "generic@2",
+      "type": "node",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "Revue et fusion"
+        }
+      }
+    },
+    "entity:proc-prod": {
+      "id": "entity:proc-prod",
+      "profile": "generic@2",
+      "type": "node",
+      "attributes": {
+        "name": {
+          "kind": "text",
+          "value": "Mise en production"
+        }
+      }
+    }
+  },
+  "relations": {
+    "relation:proc-frame-plan": {
+      "id": "relation:proc-frame-plan",
+      "profile": "generic@2",
+      "type": "link",
+      "endpoints": [
+        {
+          "role": "source",
+          "target": "entity:proc-frame"
+        },
+        {
+          "role": "target",
+          "target": "entity:proc-plan"
+        }
+      ],
+      "attributes": {}
+    },
+    "relation:proc-plan-dev": {
+      "id": "relation:proc-plan-dev",
+      "profile": "generic@2",
+      "type": "link",
+      "endpoints": [
+        {
+          "role": "source",
+          "target": "entity:proc-plan"
+        },
+        {
+          "role": "target",
+          "target": "entity:proc-dev"
+        }
+      ],
+      "attributes": {}
+    },
+    "relation:proc-dev-review": {
+      "id": "relation:proc-dev-review",
+      "profile": "generic@2",
+      "type": "link",
+      "endpoints": [
+        {
+          "role": "source",
+          "target": "entity:proc-dev"
+        },
+        {
+          "role": "target",
+          "target": "entity:proc-review"
+        }
+      ],
+      "attributes": {}
+    },
+    "relation:proc-review-prod": {
+      "id": "relation:proc-review-prod",
+      "profile": "generic@2",
+      "type": "link",
+      "endpoints": [
+        {
+          "role": "source",
+          "target": "entity:proc-review"
+        },
+        {
+          "role": "target",
+          "target": "entity:proc-prod"
+        }
+      ],
+      "attributes": {}
+    }
+  },
+  "ports": {},
+  "resources": {},
+  "extensions": [
+    {
+      "namespace": "sentropic:diagram-presentation",
+      "schemaVersion": "2",
+      "scope": {
+        "kind": "document"
+      },
+      "validation": "validated",
+      "contentHash": "fnv1a64:b55a53382fba8b10",
+      "source": "{\"anatomy\":\"v1\",\"entities\":{\"entity:proc-frame\":{\"anatomy\":\"v1\",\"icon\":\"document\",\"text\":{\"kicker\":\"Étape 1\",\"title\":\"Cadrage et spécification\",\"body\":\"revue par deux pairs\"}},\"entity:proc-plan\":{\"anatomy\":\"v1\",\"icon\":\"cluster\",\"text\":{\"kicker\":\"Étape 2\",\"title\":\"Plan en lots\"}},\"entity:proc-dev\":{\"anatomy\":\"v1\",\"icon\":\"robot\",\"text\":{\"kicker\":\"Étape 3\",\"title\":\"Développement et tests\"}},\"entity:proc-review\":{\"anatomy\":\"v1\",\"icon\":\"people\",\"text\":{\"kicker\":\"Étape 4\",\"title\":\"Revue et fusion\"}},\"entity:proc-prod\":{\"anatomy\":\"v1\",\"icon\":\"release\",\"text\":{\"kicker\":\"Étape 5\",\"title\":\"Mise en production\",\"body\":\"acceptation enregistrée\"}}}}"
+    },
+    {
+      "namespace": "sentropic:ds-layout-hints",
+      "schemaVersion": "2",
+      "scope": {
+        "kind": "document"
+      },
+      "validation": "validated",
+      "contentHash": "fnv1a64:670a976b8f4e4d7f",
+      "source": "{\"vocabulary\":\"ds-layout-hints@2\",\"mode\":\"stage-columns\",\"grids\":{\"root\":{\"stage_columns\":[\"pile\"],\"transverse_bands\":[{\"id\":\"etape-1\",\"items\":[\"entity:proc-frame\"]},{\"id\":\"etape-2\",\"items\":[\"entity:proc-plan\"]},{\"id\":\"etape-3\",\"items\":[\"entity:proc-dev\"]},{\"id\":\"etape-4\",\"items\":[\"entity:proc-review\"]},{\"id\":\"etape-5\",\"items\":[\"entity:proc-prod\"]}],\"cells\":{\"entity:proc-frame\":{\"column\":\"pile\"},\"entity:proc-plan\":{\"column\":\"pile\"},\"entity:proc-dev\":{\"column\":\"pile\"},\"entity:proc-review\":{\"column\":\"pile\"},\"entity:proc-prod\":{\"column\":\"pile\"}}}}}"
+    }
+  ]
+}

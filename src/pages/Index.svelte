@@ -1,200 +1,71 @@
 <script lang="ts">
-  import { onDestroy, tick } from 'svelte';
-  import Navigation from '@/components/Navigation.svelte';
-  import Hero from '@/components/Hero.svelte';
-  import Services from '@/components/Services.svelte';
-  import ServiceDetails from '@/components/ServiceDetails.svelte';
-  import Sectors from '@/components/Sectors.svelte';
-  import Values from '@/components/Values.svelte';
+  import { onDestroy } from 'svelte';
+  import HomeHero from '@/components/HomeHero.svelte';
+  import Offers from '@/components/Offers.svelte';
+  import Cases from '@/components/Cases.svelte';
+  import Solutions from '@/components/Solutions.svelte';
   import About from '@/components/About.svelte';
-  import EngagementModels from '@/components/EngagementModels.svelte';
-  import Contact from '@/components/Contact.svelte';
-  import Footer from '@/components/Footer.svelte';
   import Blog from '@/components/Blog.svelte';
+  import Contact from '@/components/Contact.svelte';
   import { location } from '@/lib/router';
 
-  let isStrategyOpen = false;
-  let isGovernanceOpen = false;
-  let isDevelopmentOpen = false;
-  let isOptimizationOpen = false;
-  type ServiceKey = 'strategy' | 'governance' | 'development' | 'optimization';
+  // Height of the fixed site header (AppShell `hero-transparent`, 5rem).
+  const HEADER_OFFSET = 80;
+  // Sections load their content asynchronously: wait up to ~2 s for the target.
+  const MAX_FRAMES = 120;
 
   let rafId: number | undefined;
-  let servicesReady = false;
-  let pendingHashTarget: string | null = null;
-  let pendingHashNeedsServices = false;
-  let suppressedInitialHash: string | null = null;
-  const hashScrollOffset = 80;
-
-  const serviceDetailHashes: Record<string, { service: ServiceKey; targetId: string }> = {
-    'strategy-details': { service: 'strategy', targetId: 'strategy-details' },
-    'governance-details': { service: 'governance', targetId: 'governance-details' },
-    'development-details': { service: 'development', targetId: 'development-details' },
-    'optimization-details': { service: 'optimization', targetId: 'optimization-details' },
-    development: { service: 'development', targetId: 'development-details' },
-    optimization: { service: 'optimization', targetId: 'optimization-details' },
-  };
-
-  const initialHashId =
-    typeof window !== 'undefined' ? window.location.hash.replace('#', '') : '';
-  let isInitialHashSettled = !serviceDetailHashes[initialHashId];
+  let isFirstScroll = true;
+  let realignTimer: number | undefined;
 
   $: hash = $location.hash;
+  $: if (hash) scheduleHashScroll(decodeURIComponent(hash.replace('#', '')));
 
-  $: if (hash) {
-    const id = hash.replace('#', '');
-    
-    const serviceTarget = serviceDetailHashes[id];
-    if (serviceTarget) {
-      suppressInitialNativeHashScroll();
-      openService(serviceTarget.service);
-    } else {
-      openService(null);
-    }
+  function scheduleHashScroll(targetId: string) {
+    if (typeof window === 'undefined' || !targetId) return;
+    if (rafId !== undefined) cancelAnimationFrame(rafId);
 
-    requestHashScroll(serviceTarget?.targetId ?? id, Boolean(serviceTarget));
-  }
-
-  $: if (pendingHashTarget && (!pendingHashNeedsServices || servicesReady)) {
-    flushPendingHashScroll();
-  }
-
-  function openService(service: ServiceKey | null) {
-    isStrategyOpen = service === 'strategy';
-    isGovernanceOpen = service === 'governance';
-    isDevelopmentOpen = service === 'development';
-    isOptimizationOpen = service === 'optimization';
-  }
-
-  function requestHashScroll(targetId: string, needsServices: boolean) {
-    pendingHashTarget = targetId;
-    pendingHashNeedsServices = needsServices;
-
-    if (!pendingHashNeedsServices || servicesReady) {
-      flushPendingHashScroll();
-    }
-  }
-
-  function flushPendingHashScroll() {
-    const targetId = pendingHashTarget;
-    if (!targetId || (pendingHashNeedsServices && !servicesReady)) return;
-
-    pendingHashTarget = null;
-    pendingHashNeedsServices = false;
-    void scheduleHashScroll(targetId, isInitialHashSettled ? 'smooth' : 'auto');
-  }
-
-  async function scheduleHashScroll(targetId: string, behavior: ScrollBehavior) {
-    await tick();
-
-    if (rafId !== undefined) {
-      cancelAnimationFrame(rafId);
-    }
-
-    rafId = requestAnimationFrame(() => {
+    let frames = 0;
+    const attempt = () => {
       const element = document.getElementById(targetId);
-      if (element) {
-        const top = element.getBoundingClientRect().top + window.scrollY - hashScrollOffset;
-        window.scrollTo({ top: Math.max(top, 0), behavior });
+      if (!element && frames < MAX_FRAMES) {
+        frames += 1;
+        rafId = requestAnimationFrame(attempt);
+        return;
       }
-      restoreInitialHash();
-      isInitialHashSettled = true;
-    });
-  }
 
-  function suppressInitialNativeHashScroll() {
-    if (isInitialHashSettled || suppressedInitialHash || typeof window === 'undefined') return;
-    if (!window.location.hash) return;
+      rafId = undefined;
+      if (!element) return;
 
-    suppressedInitialHash = window.location.hash;
-    window.history.replaceState({}, '', `${window.location.pathname}${window.location.search}`);
-  }
+      const top = element.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+      window.scrollTo({ top: Math.max(top, 0), behavior: isFirstScroll ? 'auto' : 'smooth' });
 
-  function restoreInitialHash() {
-    if (!suppressedInitialHash || typeof window === 'undefined') return;
+      if (isFirstScroll) {
+        // On a deep link, sections above the target may still be loading:
+        // realign once their content has settled.
+        isFirstScroll = false;
+        realignTimer = window.setTimeout(() => {
+          const settled = document.getElementById(targetId);
+          if (!settled) return;
+          const settledTop = settled.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+          window.scrollTo({ top: Math.max(settledTop, 0), behavior: 'auto' });
+        }, 500);
+      }
+    };
 
-    window.history.replaceState(
-      {},
-      '',
-      `${window.location.pathname}${window.location.search}${suppressedInitialHash}`
-    );
-    suppressedInitialHash = null;
+    rafId = requestAnimationFrame(attempt);
   }
 
   onDestroy(() => {
-    if (rafId !== undefined) {
-      cancelAnimationFrame(rafId);
-    }
+    if (rafId !== undefined) cancelAnimationFrame(rafId);
+    if (realignTimer !== undefined) clearTimeout(realignTimer);
   });
-
-  function handleServiceClick(service: ServiceKey) {
-    isStrategyOpen = service === 'strategy' ? !isStrategyOpen : false;
-    isGovernanceOpen = service === 'governance' ? !isGovernanceOpen : false;
-    isDevelopmentOpen = service === 'development' ? !isDevelopmentOpen : false;
-    isOptimizationOpen = service === 'optimization' ? !isOptimizationOpen : false;
-  }
-
-  function handleServicesReady() {
-    servicesReady = true;
-  }
 </script>
 
-<div class="min-h-screen" class:invisible={!isInitialHashSettled}>
-  <Navigation />
-  <Hero />
-
-  <div id="services">
-    <Services
-      onReady={handleServicesReady}
-      onStrategyClick={() => handleServiceClick('strategy')}
-      onGovernanceClick={() => handleServiceClick('governance')}
-      onDevelopmentClick={() => handleServiceClick('development')}
-      onOptimizationClick={() => handleServiceClick('optimization')}
-    />
-  </div>
-
-  <ServiceDetails
-    isOpen={isStrategyOpen}
-    onClose={() => (isStrategyOpen = false)}
-    serviceType="strategy"
-    category="Strategy"
-  />
-  <ServiceDetails
-    isOpen={isGovernanceOpen}
-    onClose={() => (isGovernanceOpen = false)}
-    serviceType="governance"
-    category="Architecture"
-  />
-  <ServiceDetails
-    isOpen={isDevelopmentOpen}
-    onClose={() => (isDevelopmentOpen = false)}
-    serviceType="development"
-    category="Innovation"
-  />
-  <ServiceDetails
-    isOpen={isOptimizationOpen}
-    onClose={() => (isOptimizationOpen = false)}
-    serviceType="optimization"
-    category="Operations"
-  />
-
-  <div id="sectors">
-    <Sectors />
-  </div>
-  <div id="values">
-    <Values />
-  </div>
-  <div id="blog">
-    <Blog />
-  </div>
-  <div id="engagement">
-    <EngagementModels />
-  </div>
-  <div id="about">
-    <About />
-  </div>
-  <div id="contact">
-    <Contact />
-  </div>
-  <Footer />
-</div>
+<HomeHero />
+<Offers />
+<Cases />
+<Solutions />
+<About />
+<Blog />
+<Contact />

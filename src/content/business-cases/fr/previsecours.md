@@ -5,6 +5,8 @@ subtitle: IA prédictive • 4,5M interventions/an
 icon: Siren
 order: 14
 category: Innovation
+group: applied-ai
+offer: mvp
 published: true
 url: [https://previsecours.fr/, https://github.com/previsecours]
 ---

@@ -7,41 +7,6 @@ import {
 
 export type Locale = 'fr' | 'en';
 
-export interface ServiceItem {
-  id: string;
-  icon: string;
-  order: number;
-  clickable?: boolean;
-  scrollTo?: string;
-  title: string;
-  description: string;
-}
-
-export interface SectorItem {
-  id: string;
-  icon: string;
-  order: number;
-  title: string;
-  description: string;
-}
-
-export interface ValueItem {
-  id: string;
-  icon: string;
-  order: number;
-  title: string;
-  description: string;
-}
-
-export interface EngagementItem {
-  id: string;
-  icon: string;
-  order: number;
-  features?: string[];
-  title: string;
-  description: string;
-}
-
 export interface BlogPostItem {
   id: string;
   icon?: string;
@@ -56,6 +21,23 @@ export interface BlogPostItem {
   description: string;
 }
 
+export type CaseGroup =
+  | 'strategy-architecture'
+  | 'data-platforms'
+  | 'applied-ai'
+  | 'fast-products'
+  | 'augmented-engineering';
+
+export const CASE_GROUPS: CaseGroup[] = [
+  'strategy-architecture',
+  'data-platforms',
+  'applied-ai',
+  'fast-products',
+  'augmented-engineering',
+];
+
+export type OfferId = 'poc' | 'mvp' | 'architecture';
+
 export interface BusinessCase {
   id: string;
   title: string;
@@ -63,14 +45,37 @@ export interface BusinessCase {
   description: string;
   icon: string;
   order: number;
-  category:
-    | ('Strategy' | 'Architecture' | 'Innovation' | 'Operations')[]
-    | 'Strategy'
-    | 'Architecture'
-    | 'Innovation'
-    | 'Operations';
+  group?: CaseGroup;
+  offer?: OfferId;
   published: boolean;
   url?: string | string[];
+}
+
+export interface Offer {
+  id: OfferId;
+  title: string;
+  subtitle: string;
+  description: string;
+  icon: string;
+  order: number;
+  price?: string;
+  duration?: string;
+  features?: string[];
+  published?: boolean;
+  body: string;
+}
+
+export interface Solution {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  icon: string;
+  order: number;
+  url?: string | string[];
+  cases?: string[];
+  published?: boolean;
+  body: string;
 }
 
 export interface BlogArticle {
@@ -135,6 +140,7 @@ function withTitleAndDescription<T>(raw: string): T {
     title,
     subtitle,
     description,
+    body: parsed.content,
   } as T;
 }
 
@@ -143,6 +149,51 @@ function sortByOrder<T extends SortableItem>(items: T[]): T[] {
     const orderA = a.order ?? 999;
     const orderB = b.order ?? 999;
     return orderA - orderB;
+  });
+}
+
+type BlogSortableItem = {
+  date?: string;
+  order?: number;
+};
+
+/** Parse a strict `YYYY-MM-DD` date to a UTC timestamp, or `null` when invalid. */
+function parseBlogDate(rawDate: unknown): number | null {
+  if (typeof rawDate !== 'string') return null;
+  const match = rawDate.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return null;
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const time = Date.UTC(year, month - 1, day);
+  const parsed = new Date(time);
+
+  // Reject overflowed values such as 2026-02-30, which Date.UTC rolls over.
+  if (parsed.getUTCFullYear() !== year || parsed.getUTCMonth() !== month - 1 || parsed.getUTCDate() !== day) {
+    return null;
+  }
+
+  return time;
+}
+
+/**
+ * Order blog posts newest first: `date` descending. Posts sharing a date keep
+ * the series reading order (`order` ascending); posts without a valid date go
+ * last, also by `order` ascending.
+ */
+export function sortBlogPostsByDateDesc<T extends BlogSortableItem>(items: T[]): T[] {
+  return [...items].sort((a, b) => {
+    const dateA = parseBlogDate(a.date);
+    const dateB = parseBlogDate(b.date);
+
+    if (dateA !== null && dateB !== null && dateA !== dateB) {
+      return dateB - dateA;
+    }
+    if (dateA !== null && dateB === null) return -1;
+    if (dateA === null && dateB !== null) return 1;
+
+    return (a.order ?? 999) - (b.order ?? 999);
   });
 }
 
@@ -164,25 +215,19 @@ export async function loadDynamicContent<T extends SortableItem>(
   return sortByOrder(loadedItems);
 }
 
-export async function loadServiceContent(locale: Locale) {
-  return loadDynamicContent<ServiceItem>('services', locale);
+export async function loadOffers(locale: Locale) {
+  const offers = await loadDynamicContent<Offer>('offers', locale);
+  return offers.filter((offer) => offer.published !== false);
 }
 
-export async function loadSectorContent(locale: Locale) {
-  return loadDynamicContent<SectorItem>('sectors', locale);
-}
-
-export async function loadValueContent(locale: Locale) {
-  return loadDynamicContent<ValueItem>('values', locale);
-}
-
-export async function loadEngagementContent(locale: Locale) {
-  return loadDynamicContent<EngagementItem>('engagement', locale);
+export async function loadSolutions(locale: Locale) {
+  const solutions = await loadDynamicContent<Solution>('solutions', locale);
+  return solutions.filter((solution) => solution.published !== false);
 }
 
 export async function loadBlogContent(locale: Locale) {
   const posts = await loadDynamicContent<BlogPostItem>('blog', locale);
-  return posts.filter((post) => post.listed !== false);
+  return sortBlogPostsByDateDesc(posts.filter((post) => post.listed !== false));
 }
 
 export async function loadHeroContent(locale: Locale): Promise<{ main: MarkdownContent; quicklinks: ParsedMarkdownSection[] }> {
@@ -207,10 +252,7 @@ export async function loadContactContent(locale: Locale): Promise<ParsedMarkdown
   return parseMultiSectionMarkdown(module.default);
 }
 
-export async function loadBusinessCases(
-  locale: Locale,
-  category?: 'Strategy' | 'Architecture' | 'Innovation' | 'Operations',
-): Promise<BusinessCase[]> {
+export async function loadBusinessCases(locale: Locale): Promise<BusinessCase[]> {
   const pattern = `../content/business-cases/${locale}/`;
   const relevantModules = Object.entries(businessCaseModules).filter(([path]) => path.startsWith(pattern));
 
@@ -221,13 +263,13 @@ export async function loadBusinessCases(
     }),
   );
 
-  const filtered = category
-    ? loadedItems.filter((item) =>
-        Array.isArray(item.category) ? item.category.includes(category) : item.category === category,
-      )
-    : loadedItems;
+  return sortByOrder(loadedItems.filter((item) => item.published !== false));
+}
 
-  return sortByOrder(filtered);
+/** Normalise a frontmatter `url` value (string or list) to a list. */
+export function toUrlList(value: string | string[] | undefined): string[] {
+  if (!value) return [];
+  return (Array.isArray(value) ? value : [value]).map((url) => String(url).trim()).filter(Boolean);
 }
 
 export async function loadBlogArticle(locale: Locale, slug?: string): Promise<BlogArticle | null> {

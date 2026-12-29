@@ -1,67 +1,63 @@
 ---
-id: services
-icon: Lightbulb
+id: poc
+icon: FlaskConical
 order: 1
-targetId: services
+targetId: offer-poc
 ---
 
-# Services
+# Discovery / PoC
 
-- IT, Data & AI Strategy
-- Governance & Architecture
-- Innovative Development
-- Operations Optimization
+- 1 month, $3,000 CAD
+- AI tooling included
+- Proposal within 1 to 2 weeks
 
 ---
-id: sectors
-icon: Factory
+id: mvp
+icon: Rocket
 order: 2
-targetId: sectors
+targetId: offer-mvp
 ---
 
-# Sectors of Expertise
+# Development / MVP
 
-- Manufacturing
-- Public Sector
-- Financial Services
-- Startups
+- $10,000 to $20,000 CAD
+- A first use case in production
 
 ---
-id: values
-icon: Heart
+id: architecture
+icon: Compass
 order: 3
-targetId: values
+targetId: offer-architecture
 ---
 
-# Values
+# Architecture
 
-- All-in-One Expertise
-- Innovation & Disruption
-- ROI and Business Value Focused
-- Flexibility
+- Enterprise, data and AI
+- Part time or full time
 
 ---
-id: engagement
-icon: Handshake
+id: cases
+icon: Briefcase
 order: 4
-targetId: engagement
+targetId: cases
 ---
 
-# Engagement Models
+# Cases
 
-- Full Time Mandate
-- Part Time
-- Fixed Packages
+- Strategy and architecture
+- Applied AI
+- Fast-delivered products
 
 ---
-id: blog
-icon: Newspaper
+id: solutions
+icon: Sparkles
 order: 5
-targetId: blog
+targetId: solutions
 ---
 
-# Blog
+# Solutions
 
-- In-depth articles
-- Field feedback
-- IT, Data & AI strategy
+- h2a
+- Engram
+- Sentropic
+- Design system

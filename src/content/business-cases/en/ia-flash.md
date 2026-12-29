@@ -5,6 +5,8 @@ subtitle: Computer vision • Multi-infractions • Real-time AI
 icon: Camera
 order: 13
 category: Innovation
+group: applied-ai
+offer: mvp
 published: true
 url: [https://iaflash.fr, https://github.com/ia-flash]
 ---

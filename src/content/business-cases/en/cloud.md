@@ -3,6 +3,8 @@ id: cloud
 icon: Cloud
 order: 9
 category: [Strategy, Architecture]
+group: strategy-architecture
+offer: architecture
 published: true
 ---
 

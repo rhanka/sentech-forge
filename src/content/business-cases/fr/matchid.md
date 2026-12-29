@@ -5,6 +5,8 @@ subtitle: Open source • Appariement flou • 30M requêtes/an
 icon: Search
 order: 10
 category: Innovation
+group: applied-ai
+offer: mvp
 published: true
 url: [https://matchid.io, https://deces.matchid.io, https://github.com/matchID-project]
 ---

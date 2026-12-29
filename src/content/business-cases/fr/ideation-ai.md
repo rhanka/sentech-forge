@@ -5,6 +5,8 @@ subtitle: Stratégie IA • Priorisation • Aide à la décision
 icon: Sparkles
 order: 17
 category: [Innovation, Strategy]
+group: fast-products
+offer: poc
 published: true
 url: [https://top-ai-ideas.sent-tech.ca/, https://github.com/rhanka/top-ai-ideas-fullstack/]
 ---

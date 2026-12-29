@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.sent-tech.ca/</loc>
-    <lastmod>2026-02-27</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.sent-tech.ca/" />
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://www.sent-tech.ca/blog/</loc>
-    <lastmod>2026-02-27</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.sent-tech.ca/blog/" />
@@ -38,6 +38,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sent-tech.ca/blog/ai-dev-autonomy/" />
   </url>
   <url>
+    <loc>https://www.sent-tech.ca/blog/code-factory-2026/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sent-tech.ca/blog/code-factory-2026/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sent-tech.ca/en/blog/code-factory-2026/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sent-tech.ca/blog/code-factory-2026/" />
+  </url>
+  <url>
     <loc>https://www.sent-tech.ca/blog/coding-assistant-alternatives/</loc>
     <lastmod>2026-02-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -45,6 +54,33 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.sent-tech.ca/blog/coding-assistant-alternatives/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sent-tech.ca/en/blog/coding-assistant-alternatives/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sent-tech.ca/blog/coding-assistant-alternatives/" />
+  </url>
+  <url>
+    <loc>https://www.sent-tech.ca/blog/infinite-refactoring-knowledge-engineering/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sent-tech.ca/blog/infinite-refactoring-knowledge-engineering/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sent-tech.ca/en/blog/infinite-refactoring-knowledge-engineering/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sent-tech.ca/blog/infinite-refactoring-knowledge-engineering/" />
+  </url>
+  <url>
+    <loc>https://www.sent-tech.ca/blog/keynote-behind-the-scenes/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sent-tech.ca/blog/keynote-behind-the-scenes/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sent-tech.ca/en/blog/keynote-behind-the-scenes/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sent-tech.ca/blog/keynote-behind-the-scenes/" />
+  </url>
+  <url>
+    <loc>https://www.sent-tech.ca/blog/knowing-how-to-decide/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sent-tech.ca/blog/knowing-how-to-decide/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sent-tech.ca/en/blog/knowing-how-to-decide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sent-tech.ca/blog/knowing-how-to-decide/" />
   </url>
   <url>
     <loc>https://www.sent-tech.ca/blog/neurodivergent-society/</loc>
@@ -75,7 +111,7 @@
   </url>
   <url>
     <loc>https://www.sent-tech.ca/en/</loc>
-    <lastmod>2026-02-27</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.sent-tech.ca/" />
@@ -84,7 +120,7 @@
   </url>
   <url>
     <loc>https://www.sent-tech.ca/en/blog/</loc>
-    <lastmod>2026-02-27</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.sent-tech.ca/blog/" />
@@ -110,6 +146,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sent-tech.ca/blog/ai-dev-autonomy/" />
   </url>
   <url>
+    <loc>https://www.sent-tech.ca/en/blog/code-factory-2026/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sent-tech.ca/blog/code-factory-2026/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sent-tech.ca/en/blog/code-factory-2026/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sent-tech.ca/blog/code-factory-2026/" />
+  </url>
+  <url>
     <loc>https://www.sent-tech.ca/en/blog/coding-assistant-alternatives/</loc>
     <lastmod>2026-02-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -117,6 +162,33 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.sent-tech.ca/blog/coding-assistant-alternatives/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sent-tech.ca/en/blog/coding-assistant-alternatives/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sent-tech.ca/blog/coding-assistant-alternatives/" />
+  </url>
+  <url>
+    <loc>https://www.sent-tech.ca/en/blog/infinite-refactoring-knowledge-engineering/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sent-tech.ca/blog/infinite-refactoring-knowledge-engineering/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sent-tech.ca/en/blog/infinite-refactoring-knowledge-engineering/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sent-tech.ca/blog/infinite-refactoring-knowledge-engineering/" />
+  </url>
+  <url>
+    <loc>https://www.sent-tech.ca/en/blog/keynote-behind-the-scenes/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sent-tech.ca/blog/keynote-behind-the-scenes/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sent-tech.ca/en/blog/keynote-behind-the-scenes/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sent-tech.ca/blog/keynote-behind-the-scenes/" />
+  </url>
+  <url>
+    <loc>https://www.sent-tech.ca/en/blog/knowing-how-to-decide/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sent-tech.ca/blog/knowing-how-to-decide/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sent-tech.ca/en/blog/knowing-how-to-decide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sent-tech.ca/blog/knowing-how-to-decide/" />
   </url>
   <url>
     <loc>https://www.sent-tech.ca/en/blog/neurodivergent-society/</loc>

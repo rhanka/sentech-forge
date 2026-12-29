@@ -5,6 +5,8 @@ subtitle: Multi-directorate • Self BI • Advanced analytics • AI
 icon: Shield
 order: 2
 category: [Architecture, Innovation]
+group: data-platforms
+offer: architecture
 published: true
 ---
 

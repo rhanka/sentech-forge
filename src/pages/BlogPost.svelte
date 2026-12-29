@@ -1,12 +1,24 @@
 <script lang="ts">
-  import { Badge, Button, EmptyState, Link as SentLink, LoadingState } from '@sentropic/design-system-svelte';
-  import Footer from '@/components/Footer.svelte';
-  import Icon from '@/components/Icon.svelte';
-  import Navigation from '@/components/Navigation.svelte';
+  import {
+    Badge,
+    Button,
+    EmptyState,
+    Hero,
+    Icon,
+    Inline,
+    Link,
+    LoadingState,
+    Section,
+    Stack,
+    Typography,
+  } from '@sentropic/design-system-svelte';
   import heroImage from '@/assets/hero-tech.jpg';
-  import { language, t } from '@/i18n/config';
+  import MarkdownBlocks from '@/components/markdown/MarkdownBlocks.svelte';
+  import { language, t, translate } from '@/i18n/config';
   import { loadBlogArticle, type BlogArticle, type Locale } from '@/lib/content';
-  import { renderMarkdown } from '@/lib/markdownRenderer';
+  import { formatDate, isDraft } from '@/lib/dates';
+  import { parseMarkdown } from '@/lib/markdown';
+  import { handleInternalLinkClick } from '@/lib/navigation';
   import { navigate } from '@/lib/router';
   import { applySeo, createArticleSummary } from '@/lib/seo';
 
@@ -51,7 +63,7 @@
     });
   }
 
-  $: renderedContent = article ? renderMarkdown(article.content) : '';
+  $: blocks = article ? parseMarkdown(article.content, { skipTitle: true }) : [];
 
   async function load(locale: Locale, currentSlug?: string) {
     loading = true;
@@ -65,143 +77,51 @@
     }
   }
 
-  function parseDate(rawDate: string) {
-    const isoDateMatch = rawDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    if (isoDateMatch) {
-      const [, year, month, day] = isoDateMatch;
-      return new Date(Number(year), Number(month) - 1, Number(day));
-    }
-
-    return new Date(rawDate);
-  }
-
-  function formatDate(rawDate: string, locale: string) {
-    const parsedDate = parseDate(rawDate);
-    if (Number.isNaN(parsedDate.getTime())) return rawDate;
-
-    const formatLocale = locale === 'fr' ? 'fr-FR' : 'en-US';
-    return new Intl.DateTimeFormat(formatLocale, {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    }).format(parsedDate);
-  }
-
-  function isDraftArticle(value: { draft?: boolean; tags?: string[] }) {
-    if (value.draft) return true;
-    return Array.isArray(value.tags) && value.tags.some((tag) => tag.toLowerCase() === 'draft');
-  }
-
-  const hasModifier = (event: MouseEvent) =>
-    event.metaKey || event.altKey || event.ctrlKey || event.shiftKey;
-
-  function handleInternalLinkClick(event: MouseEvent, href: string) {
-    if (event.defaultPrevented || event.button !== 0 || hasModifier(event)) return;
-
-    event.preventDefault();
-    navigate(href);
-  }
-
-  const heroEmptyStateStyle = [
-    '--st-component-emptyState-background: hsl(var(--primary-foreground) / 0.18)',
-    '--st-component-emptyState-border: hsl(var(--primary-foreground) / 0.35)',
-    '--st-component-emptyState-titleText: hsl(var(--primary-foreground))',
-    '--st-component-emptyState-messageText: hsl(var(--primary-foreground) / 0.85)',
-    '-webkit-backdrop-filter: blur(8px)',
-    'backdrop-filter: blur(8px)',
-  ].join('; ');
-
-  const heroActionButtonStyle = [
-    '--st-component-button-primaryBackground: hsl(var(--primary-foreground))',
-    '--st-component-button-primaryText: hsl(var(--primary))',
-  ].join('; ');
-
-  const heroLoadingStyle = [
-    '--st-component-loadingState-text: hsl(var(--primary-foreground) / 0.85)',
-    '--st-component-loadingState-track: hsl(var(--primary-foreground) / 0.2)',
-    '--st-component-loadingState-indicator: hsl(var(--primary-foreground))',
-  ].join('; ');
-
-  const heroBackLinkStyle = 'text-decoration: none;';
 </script>
 
-<div class="min-h-screen">
-  <Navigation />
-  <main>
-    <section class="relative overflow-hidden pt-28 pb-16 sm:pb-20">
-      <div
-        class="absolute inset-0 z-0"
-        style={`background-image: url(${heroImage}); background-size: cover; background-position: center;`}
-      >
-        <div class="absolute inset-0 bg-gradient-hero opacity-90"></div>
-      </div>
+<Hero size="compact" image={heroImage} width="lg" contentWidth="lg" title={!loading && article ? article.title : undefined}>
+  {#snippet leading()}
+    <Link href={blogHomePath} variant="standalone" onclick={(event) => handleInternalLinkClick(event, blogHomePath)}>
+      <Inline gap={2} align="center" as="span">
+        <Icon name="arrow-left" size={16} />
+        {$translate('blog.backToBlog')}
+      </Inline>
+    </Link>
+  {/snippet}
 
-      <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="max-w-4xl mx-auto text-primary-foreground">
-          <SentLink
-            href={blogHomePath}
-            variant="standalone"
-            class="inline-flex items-center gap-2 text-primary-foreground/85 hover:text-primary-foreground transition-colors mb-8"
-            style={heroBackLinkStyle}
-            onclick={(event) => handleInternalLinkClick(event, blogHomePath)}
-          >
-            <Icon name="arrow-left" className="w-4 h-4" />
-            {t('blog.backToBlog', 'Back to blog')}
-          </SentLink>
+  {#if loading}
+    <LoadingState label={$translate('common.loading')} />
+  {:else if !article}
+    <EmptyState title={$translate('blog.notFoundTitle')} message={$translate('blog.notFoundBody')}>
+      {#snippet action()}
+        <Button type="button" variant="primary" onclick={() => navigate(blogHomePath)}>
+          {$translate('blog.backToBlog')}
+        </Button>
+      {/snippet}
+    </EmptyState>
+  {:else}
+    <Inline gap={4} wrap align="center">
+      {#if article.date}
+        <Inline gap={1} align="center" as="span">
+          <Icon name="calendar" size={16} />
+          <Typography variant="body-sm" tone="inverse" as="span">{formatDate(article.date, currentLanguage)}</Typography>
+        </Inline>
+      {/if}
+      {#if article.readTime}
+        <Inline gap={1} align="center" as="span">
+          <Icon name="clock" size={16} />
+          <Typography variant="body-sm" tone="inverse" as="span">{article.readTime}</Typography>
+        </Inline>
+      {/if}
+      {#if isDraft(article)}
+        <Badge>{$translate('blog.draft')}</Badge>
+      {/if}
+    </Inline>
+  {/if}
+</Hero>
 
-          {#if loading}
-            <LoadingState label={t('common.loading', 'Loading...')} style={heroLoadingStyle} />
-          {:else if !article}
-            <EmptyState
-              class="max-w-2xl mx-auto"
-              style={heroEmptyStateStyle}
-              title={t('blog.notFoundTitle', 'Article not found')}
-              message={t('blog.notFoundBody', 'This article does not exist or is not available in this language.')}
-            >
-              {#snippet action()}
-                <Button
-                  type="button"
-                  variant="primary"
-                  style={heroActionButtonStyle}
-                  onclick={(event) => handleInternalLinkClick(event, blogHomePath)}
-                >
-                  {t('blog.backToBlog', 'Back to blog')}
-                </Button>
-              {/snippet}
-            </EmptyState>
-          {:else}
-            <h1 class="text-4xl sm:text-5xl font-bold mb-6">{article.title}</h1>
-            <div class="flex items-center flex-wrap gap-4 text-sm text-primary-foreground/85">
-              {#if article.date}
-                <span class="inline-flex items-center gap-1.5">
-                  <Icon name="calendar" className="w-4 h-4" />
-                  {formatDate(article.date, currentLanguage)}
-                </span>
-              {/if}
-              {#if article.readTime}
-                <span class="inline-flex items-center gap-1.5">
-                  <Icon name="clock" className="w-4 h-4" />
-                  {article.readTime}
-                </span>
-              {/if}
-              {#if isDraftArticle(article)}
-                <Badge>{t('blog.draft', 'Draft')}</Badge>
-              {/if}
-            </div>
-          {/if}
-        </div>
-      </div>
-    </section>
-
-    <section class="py-12 sm:py-16">
-      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-4xl mx-auto">
-          {#if !loading && article}
-            <article class="text-foreground">{@html renderedContent}</article>
-          {/if}
-        </div>
-      </div>
-    </section>
-  </main>
-  <Footer />
-</div>
+{#if !loading && article}
+  <Section spacing="md" width="lg" as="article">
+    <MarkdownBlocks {blocks} gap={5} />
+  </Section>
+{/if}

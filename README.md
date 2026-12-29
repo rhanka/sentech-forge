@@ -6,7 +6,7 @@ Le site presente les offres de conseil (strategie, gouvernance, innovation, oper
 ## Stack technique
 
 - Vite + Svelte 5 + TypeScript
-- Tailwind CSS
+- Sentropic design system (`@sentropic/design-system-svelte`, theme `forge` from `@sentropic/design-system-themes`): the UI only assembles DS components, with no site CSS (`npm run ds:verify`)
 - Routage SPA client-side
 - i18next (langue par defaut: FR, preference sauvegardee en localStorage)
 - ESLint
@@ -33,6 +33,8 @@ npm run build      # build production dans dist/
 npm run build:dev  # build mode developpement
 npm run preview    # previsualise le build localement
 npm run lint       # verifie le code avec ESLint
+npm run ds:verify  # verifie que src/ n'utilise que des composants du design system
+npm run theme:verify # verifie l'import du theme forge depuis le paquet
 ```
 
 ## Structure du contenu

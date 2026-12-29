@@ -5,6 +5,8 @@ subtitle: Architecture IA • Amérique du Nord
 icon: Factory
 order: 3
 category: Architecture
+group: strategy-architecture
+offer: architecture
 published: true
 ---
 

@@ -5,6 +5,8 @@ subtitle: NLP for decision anonymization
 icon: FileText
 order: 5
 category: [Architecture, Innovation, Operations]
+group: applied-ai
+offer: mvp
 published: true
 ---
 

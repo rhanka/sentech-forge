@@ -5,6 +5,8 @@ subtitle: Self BI • Big data
 icon: Shield
 order: 2
 category: [Architecture, Innovation]
+group: data-platforms
+offer: mvp
 published: true
 ---
 

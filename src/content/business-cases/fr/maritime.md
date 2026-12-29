@@ -3,6 +3,8 @@ id: maritime
 icon: Ship
 order: 6
 category: [Strategy, Architecture, Innovation]
+group: data-platforms
+offer: architecture
 published: true
 ---
 

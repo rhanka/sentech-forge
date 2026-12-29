@@ -3,6 +3,8 @@ id: separation
 icon: Building2
 order: 3
 category: Strategy
+group: strategy-architecture
+offer: architecture
 published: true
 ---
 

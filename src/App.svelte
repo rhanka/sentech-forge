@@ -1,13 +1,14 @@
 <script lang="ts">
-  import { AppShell } from '@sentropic/design-system-svelte';
+  import { AppShell, Stack, type SiteConfig } from '@sentropic/design-system-svelte';
   import { location } from '@/lib/router';
   import Index from '@/pages/Index.svelte';
   import NotFound from '@/pages/NotFound.svelte';
   import BlogPost from '@/pages/BlogPost.svelte';
-  import { syncLanguageFromPath } from '@/i18n/config';
+  import SiteFooter from '@/components/SiteFooter.svelte';
+  import { language, syncLanguageFromPath, t } from '@/i18n/config';
   import { applySeo } from '@/lib/seo';
   import { navigate } from '@/lib/router';
-  
+
   function isEnglishPath(pathname: string): boolean {
     return pathname === '/en' || pathname === '/en/' || pathname.startsWith('/en/');
   }
@@ -97,6 +98,51 @@
 
   }
 
+  function changeLanguage(code: string) {
+    if (code !== 'fr' && code !== 'en') return;
+    const nextPath = convertPathToLanguage(rawPathname, code);
+    const currentPath = rawPathname || '/';
+    if (nextPath !== currentPath) {
+      navigate(`${nextPath}${rawSearch}${rawHash}`);
+    }
+  }
+
+  let siteConfig: SiteConfig;
+
+  $: {
+    void $language;
+    const currentLocale: 'fr' | 'en' = isEnglishPath(rawPathname) ? 'en' : 'fr';
+    const homePath = currentLocale === 'en' ? '/en/' : '/';
+    const sectionLinks: Array<[string, string]> = [
+      ['offers', 'nav.offers'],
+      ['cases', 'nav.cases'],
+      ['solutions', 'nav.solutions'],
+      ['about', 'nav.about'],
+      ['blog', 'nav.blog'],
+      ['contact', 'nav.contact'],
+    ];
+
+    siteConfig = {
+      schemaVersion: 1,
+      brand: { name: '', logoSrc: '/SENT-logo.png', href: homePath, label: 'SENT-tech' },
+      nav: sectionLinks.map(([id, key]) => ({ label: t(key), href: `${homePath}#${id}` })),
+      navLabel: t('header.navigation'),
+      theming: { themes: [], theme: 'forge' },
+      locale: {
+        current: currentLocale,
+        available: [
+          { code: 'fr', label: 'FR' },
+          { code: 'en', label: 'EN' },
+        ],
+        mode: 'callback',
+        onChange: changeLanguage,
+        label: t('header.language'),
+      },
+      headerBackground: { mode: 'hero-transparent' },
+      mobileMenu: { enabled: true, label: t('header.menu'), title: t('header.menu') },
+    };
+  }
+
   $: {
     const routeLocale: 'fr' | 'en' = isEnglishPath(rawPathname) ? 'en' : 'fr';
 
@@ -120,33 +166,16 @@
   }
 </script>
 
-<div data-st-theme="forge" class="sent-tech-site">
-  <AppShell variant="workspace" class="sent-tech-site__shell">
-    {#snippet main()}
-      {#if pathname === '/' || pathname === '/blog'}
-        <Index />
-      {:else if slug}
-        <BlogPost {slug} />
-      {:else}
-        <NotFound />
-      {/if}
-    {/snippet}
-  </AppShell>
-</div>
+<AppShell variant="site" config={siteConfig} />
 
-<style>
-  .sent-tech-site {
-    min-block-size: 100vh;
-  }
+<Stack as="main" id="main" gap={0}>
+  {#if pathname === '/' || pathname === '/blog'}
+    <Index />
+  {:else if slug}
+    <BlogPost {slug} />
+  {:else}
+    <NotFound />
+  {/if}
+</Stack>
 
-  :global(.sent-tech-site__shell) {
-    --st-component-navShell-width: 0rem;
-    --st-component-contextPanel-width: 0rem;
-    min-block-size: 100vh;
-  }
-
-  :global(.sent-tech-site__shell .st-appShell__main) {
-    min-inline-size: 0;
-    overflow: visible;
-  }
-</style>
+<SiteFooter />

@@ -3,6 +3,8 @@ id: nethris
 icon: Briefcase
 order: 7
 category: Strategy
+group: strategy-architecture
+offer: architecture
 published: true
 ---
 
