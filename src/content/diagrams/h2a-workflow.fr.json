@@ -142,8 +142,8 @@
         "kind": "document"
       },
       "validation": "validated",
-      "contentHash": "fnv1a64:7adac600ef6e93a9",
-      "source": "{\"anatomy\":\"v1\",\"entities\":{\"entity:proc-frame\":{\"anatomy\":\"v1\",\"icon\":\"document\",\"text\":{\"kicker\":\"Étape 1\",\"title\":\"Cadrage et spécification\",\"footer\":\"workflow h2a\",\"body\":\"revue par deux pairs\"}},\"entity:proc-plan\":{\"anatomy\":\"v1\",\"icon\":\"cluster\",\"text\":{\"kicker\":\"Étape 2\",\"title\":\"Plan en lots\",\"footer\":\"workflow h2a\"}},\"entity:proc-dev\":{\"anatomy\":\"v1\",\"icon\":\"robot\",\"text\":{\"kicker\":\"Étape 3\",\"title\":\"Développement et tests\",\"footer\":\"workflow h2a\"}},\"entity:proc-review\":{\"anatomy\":\"v1\",\"icon\":\"people\",\"text\":{\"kicker\":\"Étape 4\",\"title\":\"Revue et fusion\",\"footer\":\"workflow h2a\"}},\"entity:proc-prod\":{\"anatomy\":\"v1\",\"icon\":\"release\",\"text\":{\"kicker\":\"Étape 5\",\"title\":\"Mise en production\",\"footer\":\"workflow h2a\",\"body\":\"acceptation enregistrée\"}}}}"
+      "contentHash": "fnv1a64:b55a53382fba8b10",
+      "source": "{\"anatomy\":\"v1\",\"entities\":{\"entity:proc-frame\":{\"anatomy\":\"v1\",\"icon\":\"document\",\"text\":{\"kicker\":\"Étape 1\",\"title\":\"Cadrage et spécification\",\"body\":\"revue par deux pairs\"}},\"entity:proc-plan\":{\"anatomy\":\"v1\",\"icon\":\"cluster\",\"text\":{\"kicker\":\"Étape 2\",\"title\":\"Plan en lots\"}},\"entity:proc-dev\":{\"anatomy\":\"v1\",\"icon\":\"robot\",\"text\":{\"kicker\":\"Étape 3\",\"title\":\"Développement et tests\"}},\"entity:proc-review\":{\"anatomy\":\"v1\",\"icon\":\"people\",\"text\":{\"kicker\":\"Étape 4\",\"title\":\"Revue et fusion\"}},\"entity:proc-prod\":{\"anatomy\":\"v1\",\"icon\":\"release\",\"text\":{\"kicker\":\"Étape 5\",\"title\":\"Mise en production\",\"body\":\"acceptation enregistrée\"}}}}"
     },
     {
       "namespace": "sentropic:ds-layout-hints",

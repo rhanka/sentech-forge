@@ -89,11 +89,27 @@ describe('ds-archimate scene', () => {
 
 describe('cluster-mesh-federation scene', () => {
   it('titles every entity as a card or a zone, in both languages', () => {
-    // Painted titles are the short forms that fit one card line; the full
-    // labels stay as entity names (checked below).
+    // Painted card titles are the full entity names in both languages (the
+    // English CLI card takes its title from the entity name).
     const expected = {
-      fr: ['Poste local', 'Serveur Sentropic', 'Organisation partenaire', 'Agents de commande'],
-      en: ['Local workstation', 'Sentropic server', 'Partner organisation', 'Command-line agents'],
+      fr: [
+        'Poste local',
+        'Serveur Sentropic',
+        'Organisation partenaire',
+        'Agents en ligne de commande',
+        'cluster-mesh : droits et audit',
+        'LLM mesh et connecteurs MCP',
+        'Serveur Sentropic distant',
+      ],
+      en: [
+        'Local workstation',
+        'Sentropic server',
+        'Partner organisation',
+        'Command-line agents',
+        'cluster-mesh: rights and audit',
+        'LLM mesh and MCP connectors',
+        'Remote Sentropic server',
+      ],
     } as const;
 
     for (const lang of ['fr', 'en'] as const) {
@@ -160,11 +176,14 @@ describe('h2a-workflow scene', () => {
     }
   });
 
-  it('paints a context footer on every card, in both languages', () => {
+  it('paints no context footer on any card, in both languages', () => {
     const footers = (lang: 'fr' | 'en') =>
       entriesOf(getDiagramScene('h2a-workflow', lang)).map((entry) => entry.text.footer ?? '');
-    expect(footers('fr')).toEqual(Array(5).fill('workflow h2a'));
-    expect(footers('en')).toEqual(Array(5).fill('h2a workflow'));
+    expect(footers('fr')).toEqual(Array(5).fill(''));
+    expect(footers('en')).toEqual(Array(5).fill(''));
+    for (const lang of ['fr', 'en'] as const) {
+      expect(entriesOf(getDiagramScene('h2a-workflow', lang)).every((entry) => entry.text.footer === undefined)).toBe(true);
+    }
   });
 
   it('paints the first and last subtitles as the card body, in both languages', () => {

@@ -142,8 +142,8 @@
         "kind": "document"
       },
       "validation": "validated",
-      "contentHash": "fnv1a64:59c672ad955e2ee3",
-      "source": "{\"anatomy\":\"v1\",\"entities\":{\"entity:proc-frame\":{\"anatomy\":\"v1\",\"icon\":\"document\",\"text\":{\"kicker\":\"Step 1\",\"title\":\"Framing and spec\",\"footer\":\"h2a workflow\",\"body\":\"reviewed by two peers\"}},\"entity:proc-plan\":{\"anatomy\":\"v1\",\"icon\":\"cluster\",\"text\":{\"kicker\":\"Step 2\",\"title\":\"Plan in batches\",\"footer\":\"h2a workflow\"}},\"entity:proc-dev\":{\"anatomy\":\"v1\",\"icon\":\"robot\",\"text\":{\"kicker\":\"Step 3\",\"title\":\"Development and tests\",\"footer\":\"h2a workflow\"}},\"entity:proc-review\":{\"anatomy\":\"v1\",\"icon\":\"people\",\"text\":{\"kicker\":\"Step 4\",\"title\":\"Review and merge\",\"footer\":\"h2a workflow\"}},\"entity:proc-prod\":{\"anatomy\":\"v1\",\"icon\":\"release\",\"text\":{\"kicker\":\"Step 5\",\"title\":\"Production\",\"footer\":\"h2a workflow\",\"body\":\"acceptance recorded\"}}}}"
+      "contentHash": "fnv1a64:aee852829e2e11e4",
+      "source": "{\"anatomy\":\"v1\",\"entities\":{\"entity:proc-frame\":{\"anatomy\":\"v1\",\"icon\":\"document\",\"text\":{\"kicker\":\"Step 1\",\"title\":\"Framing and spec\",\"body\":\"reviewed by two peers\"}},\"entity:proc-plan\":{\"anatomy\":\"v1\",\"icon\":\"cluster\",\"text\":{\"kicker\":\"Step 2\",\"title\":\"Plan in batches\"}},\"entity:proc-dev\":{\"anatomy\":\"v1\",\"icon\":\"robot\",\"text\":{\"kicker\":\"Step 3\",\"title\":\"Development and tests\"}},\"entity:proc-review\":{\"anatomy\":\"v1\",\"icon\":\"people\",\"text\":{\"kicker\":\"Step 4\",\"title\":\"Review and merge\"}},\"entity:proc-prod\":{\"anatomy\":\"v1\",\"icon\":\"release\",\"text\":{\"kicker\":\"Step 5\",\"title\":\"Production\",\"body\":\"acceptance recorded\"}}}}"
     },
     {
       "namespace": "sentropic:ds-layout-hints",
